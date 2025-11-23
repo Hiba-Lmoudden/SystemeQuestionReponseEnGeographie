@@ -76,13 +76,13 @@
 
 
 
-**1. \*\*Corpus:\*\* 40 Wikipedia articles (French geography)**
+**1. **Corpus:** 40 Wikipedia articles (French geography)**
 
-**2. \*\*Chunking:\*\* 2 configurations (512 chars, 512 tokens)**
+**2. **Chunking:** 2 configurations (512 chars, 512 tokens)**
 
-**3. \*\*Models:\*\* MiniLM, MPNet, E5, TF-IDF**
+**3. **Models:** MiniLM, MPNet, E5, TF-IDF**
 
-**4. \*\*Evaluation:\*\* 80 questions, 4 IR metrics**
+**4. **Evaluation:** 80 questions, 4 IR metrics**
 
 
 
@@ -90,13 +90,13 @@
 
 
 
-**- ✅ \*\*E5 is the best model\*\* (0.979 MRR)**
+**- ✅ **E5 is the best model** (0.979 MRR)**
 
-**- ✅ \*\*Neural > TF-IDF\*\* (+3-4% Hit Rate, +8-9% MRR)**
+**- ✅ **Neural > TF-IDF** (+3-4% Hit Rate, +8-9% MRR)**
 
-**- ✅ \*\*512 chars > 512 tokens\*\* (marginal, ~1-2%)**
+**- ✅ **512 chars > 512 tokens** (marginal, ~1-2%)**
 
-**- ✅ \*\*Top-5 is optimal\*\* (98.8% accuracy)**
+**- ✅ **Top-5 is optimal** (98.8% accuracy)**
 
 
 
