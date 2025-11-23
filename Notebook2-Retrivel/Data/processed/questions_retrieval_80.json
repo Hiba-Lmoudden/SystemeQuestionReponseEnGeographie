@@ -1,0 +1,1164 @@
+{
+  "questions": [
+    {
+      "id": "q_101",
+      "question": "What is the capital of France?",
+      "ground_truth": "Paris",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": ["Paris", "France"],
+        "requires_spatial": false,
+        "relevant_articles": ["Paris", "France"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_102",
+      "question": "Which river flows through Paris?",
+      "ground_truth": "Seine",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": ["Paris", "Seine"],
+        "requires_spatial": false,
+        "relevant_articles": ["Paris", "Seine"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_103",
+      "question": "What is the second largest city in France?",
+      "ground_truth": "Marseille",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": ["Marseille", "France"],
+        "requires_spatial": false,
+        "relevant_articles": ["Marseille", "France"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_104",
+      "question": "In which region is Paris located?",
+      "ground_truth": "Île-de-France",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": ["Paris", "Île-de-France"],
+        "requires_spatial": false,
+        "relevant_articles": ["Paris", "Île-de-France"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_105",
+      "question": "Which river is the longest in France?",
+      "ground_truth": "Loire",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Loire", "France"],
+        "requires_spatial": false,
+        "relevant_articles": ["Loire", "France"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_106",
+      "question": "What is the main city in the Provence-Alpes-Côte d'Azur region?",
+      "ground_truth": "Marseille",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Marseille", "Provence-Alpes-Côte d'Azur"],
+        "requires_spatial": false,
+        "relevant_articles": ["Marseille", "Provence-Alpes-Côte d'Azur"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_107",
+      "question": "Which mountain range separates France from Spain?",
+      "ground_truth": "Pyrenees",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": ["Pyrenees", "France", "Spain"],
+        "requires_spatial": false,
+        "relevant_articles": ["Pyrenees", "France"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_108",
+      "question": "What is the capital of the Auvergne-Rhône-Alpes region?",
+      "ground_truth": "Lyon",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Lyon", "Auvergne-Rhône-Alpes"],
+        "requires_spatial": false,
+        "relevant_articles": ["Lyon", "Auvergne-Rhône-Alpes"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_109",
+      "question": "Which river flows through Lyon?",
+      "ground_truth": "Rhône",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": ["Lyon", "Rhône"],
+        "requires_spatial": false,
+        "relevant_articles": ["Lyon", "Rhône"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_110",
+      "question": "What is the largest city on the French Riviera?",
+      "ground_truth": "Nice",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Nice", "France"],
+        "requires_spatial": false,
+        "relevant_articles": ["Nice", "Provence-Alpes-Côte d'Azur"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_111",
+      "question": "Which river flows through Toulouse?",
+      "ground_truth": "Garonne",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Toulouse", "Garonne"],
+        "requires_spatial": false,
+        "relevant_articles": ["Toulouse", "Garonne"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_112",
+      "question": "What is the highest mountain range in France?",
+      "ground_truth": "Alps",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": ["Alps", "France"],
+        "requires_spatial": false,
+        "relevant_articles": ["Alps", "France"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_113",
+      "question": "In which region is Bordeaux located?",
+      "ground_truth": "Nouvelle-Aquitaine",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Bordeaux", "Nouvelle-Aquitaine"],
+        "requires_spatial": false,
+        "relevant_articles": ["Bordeaux", "Nouvelle-Aquitaine"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_114",
+      "question": "Which river forms part of the border between France and Germany?",
+      "ground_truth": "Rhine",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Rhine", "France", "Germany"],
+        "requires_spatial": false,
+        "relevant_articles": ["Rhine", "France"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_115",
+      "question": "What is the capital of Brittany?",
+      "ground_truth": "Rennes",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Rennes", "Brittany"],
+        "requires_spatial": false,
+        "relevant_articles": ["Rennes", "Brittany"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_116",
+      "question": "Which city is known as the capital of Alsace?",
+      "ground_truth": "Strasbourg",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Strasbourg", "Grand Est"],
+        "requires_spatial": false,
+        "relevant_articles": ["Strasbourg", "Grand Est"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_117",
+      "question": "What is the main mountain range in central France?",
+      "ground_truth": "Massif Central",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Massif Central", "France"],
+        "requires_spatial": false,
+        "relevant_articles": ["Massif Central", "France"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_118",
+      "question": "Which city is the capital of Occitanie?",
+      "ground_truth": "Toulouse",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Toulouse", "Occitanie"],
+        "requires_spatial": false,
+        "relevant_articles": ["Toulouse", "Occitanie"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_119",
+      "question": "What mountain range is located in northeastern France?",
+      "ground_truth": "Vosges",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Vosges", "France"],
+        "requires_spatial": false,
+        "relevant_articles": ["Vosges", "France"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_120",
+      "question": "Which city is the capital of Hauts-de-France?",
+      "ground_truth": "Lille",
+      "category": "retrieval_factuelle_simple",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Lille", "Hauts-de-France"],
+        "requires_spatial": false,
+        "relevant_articles": ["Lille", "Hauts-de-France"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_121",
+      "question": "What is the population of Paris?",
+      "ground_truth": "2.2 million",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Paris"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Paris"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_122",
+      "question": "How long is the Seine river?",
+      "ground_truth": "777 km",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Seine"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Seine"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_123",
+      "question": "What is the population of Lyon?",
+      "ground_truth": "516,000",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Lyon"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Lyon"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_124",
+      "question": "How long is the Loire river?",
+      "ground_truth": "1,012 km",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Loire"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Loire"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_125",
+      "question": "What is the population of Marseille?",
+      "ground_truth": "870,000",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Marseille"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Marseille"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_126",
+      "question": "What is the elevation of Mont Blanc?",
+      "ground_truth": "4,808 m",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Alps"],
+        "requires_spatial": false,
+        "tolerance_percent": 5,
+        "relevant_articles": ["Alps"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_127",
+      "question": "How long is the Rhône river?",
+      "ground_truth": "812 km",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Rhône"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Rhône"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_128",
+      "question": "What is the area of Île-de-France region?",
+      "ground_truth": "12,012 km²",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Île-de-France"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Île-de-France"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_129",
+      "question": "What is the population of Toulouse?",
+      "ground_truth": "479,000",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Toulouse"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Toulouse"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_130",
+      "question": "How long is the Garonne river?",
+      "ground_truth": "602 km",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Garonne"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Garonne"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_131",
+      "question": "What is the population of Nice?",
+      "ground_truth": "343,000",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Nice"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Nice"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_132",
+      "question": "What is the population of Bordeaux?",
+      "ground_truth": "254,000",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Bordeaux"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Bordeaux"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_133",
+      "question": "What is the population of Strasbourg?",
+      "ground_truth": "280,000",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Strasbourg"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Strasbourg"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_134",
+      "question": "What is the population of Lille?",
+      "ground_truth": "233,000",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Lille"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Lille"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_135",
+      "question": "What is the population of Rennes?",
+      "ground_truth": "217,000",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Rennes"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Rennes"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_136",
+      "question": "What is the population of Montpellier?",
+      "ground_truth": "290,000",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Montpellier"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Montpellier"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_137",
+      "question": "What is the population of Nantes?",
+      "ground_truth": "314,000",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Nantes"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Nantes"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_138",
+      "question": "What is the length of the Pyrenees mountain range?",
+      "ground_truth": "430 km",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Pyrenees"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Pyrenees"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_139",
+      "question": "What is the area of Provence-Alpes-Côte d'Azur region?",
+      "ground_truth": "31,400 km²",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Provence-Alpes-Côte d'Azur"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Provence-Alpes-Côte d'Azur"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_140",
+      "question": "What is the area of Auvergne-Rhône-Alpes region?",
+      "ground_truth": "69,711 km²",
+      "category": "retrieval_factuelle_numerique",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Auvergne-Rhône-Alpes"],
+        "requires_spatial": false,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Auvergne-Rhône-Alpes"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_141",
+      "question": "What is the distance between Paris and Lyon?",
+      "ground_truth": "392 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Paris", "Lyon"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Paris", "Lyon"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_142",
+      "question": "What is the distance between Paris and Marseille?",
+      "ground_truth": "660 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Paris", "Marseille"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Paris", "Marseille"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_143",
+      "question": "What is the distance between Lyon and Marseille?",
+      "ground_truth": "280 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Lyon", "Marseille"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Lyon", "Marseille"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_144",
+      "question": "What is the distance between Paris and Toulouse?",
+      "ground_truth": "590 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Paris", "Toulouse"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Paris", "Toulouse"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_145",
+      "question": "What is the distance between Paris and Bordeaux?",
+      "ground_truth": "500 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Paris", "Bordeaux"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Paris", "Bordeaux"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_146",
+      "question": "What is the distance between Paris and Nice?",
+      "ground_truth": "690 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Paris", "Nice"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Paris", "Nice"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_147",
+      "question": "What is the distance between Paris and Strasbourg?",
+      "ground_truth": "400 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Paris", "Strasbourg"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Paris", "Strasbourg"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_148",
+      "question": "What is the distance between Paris and Lille?",
+      "ground_truth": "204 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Paris", "Lille"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Paris", "Lille"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_149",
+      "question": "What is the distance between Paris and Nantes?",
+      "ground_truth": "342 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Paris", "Nantes"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Paris", "Nantes"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_150",
+      "question": "What is the distance between Lyon and Toulouse?",
+      "ground_truth": "360 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Lyon", "Toulouse"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Lyon", "Toulouse"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_151",
+      "question": "What is the distance between Marseille and Nice?",
+      "ground_truth": "160 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Marseille", "Nice"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Marseille", "Nice"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_152",
+      "question": "What is the distance between Toulouse and Bordeaux?",
+      "ground_truth": "212 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Toulouse", "Bordeaux"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Toulouse", "Bordeaux"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_153",
+      "question": "What is the distance between Paris and Rennes?",
+      "ground_truth": "310 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Paris", "Rennes"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Paris", "Rennes"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_154",
+      "question": "What is the distance between Lyon and Grenoble?",
+      "ground_truth": "105 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Lyon", "Grenoble"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Lyon", "Grenoble"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_155",
+      "question": "What is the distance between Paris and Montpellier?",
+      "ground_truth": "595 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Paris", "Montpellier"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Paris", "Montpellier"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_156",
+      "question": "What is the distance between Strasbourg and Lyon?",
+      "ground_truth": "400 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Strasbourg", "Lyon"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Strasbourg", "Lyon"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_157",
+      "question": "What is the distance between Bordeaux and Nantes?",
+      "ground_truth": "275 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Bordeaux", "Nantes"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Bordeaux", "Nantes"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_158",
+      "question": "What is the distance between Lille and Strasbourg?",
+      "ground_truth": "520 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Lille", "Strasbourg"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Lille", "Strasbourg"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_159",
+      "question": "What is the distance between Nice and Toulouse?",
+      "ground_truth": "465 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Nice", "Toulouse"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Nice", "Toulouse"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_160",
+      "question": "What is the distance between Marseille and Montpellier?",
+      "ground_truth": "125 km",
+      "category": "retrieval_spatiale_distance",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": ["Marseille", "Montpellier"],
+        "requires_spatial": true,
+        "tolerance_percent": 10,
+        "relevant_articles": ["Marseille", "Montpellier"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_161",
+      "question": "In which direction is Lyon from Paris?",
+      "ground_truth": "Southeast",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Paris", "Lyon"],
+        "requires_spatial": true,
+        "relevant_articles": ["Paris", "Lyon"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_162",
+      "question": "In which direction is Marseille from Paris?",
+      "ground_truth": "South",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Paris", "Marseille"],
+        "requires_spatial": true,
+        "relevant_articles": ["Paris", "Marseille"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_163",
+      "question": "In which direction is Lille from Paris?",
+      "ground_truth": "North",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": ["Paris", "Lille"],
+        "requires_spatial": true,
+        "relevant_articles": ["Paris", "Lille"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_164",
+      "question": "In which direction is Strasbourg from Paris?",
+      "ground_truth": "East",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": ["Paris", "Strasbourg"],
+        "requires_spatial": true,
+        "relevant_articles": ["Paris", "Strasbourg"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_165",
+      "question": "In which direction is Bordeaux from Paris?",
+      "ground_truth": "Southwest",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Paris", "Bordeaux"],
+        "requires_spatial": true,
+        "relevant_articles": ["Paris", "Bordeaux"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_166",
+      "question": "In which direction is Nantes from Paris?",
+      "ground_truth": "West",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": ["Paris", "Nantes"],
+        "requires_spatial": true,
+        "relevant_articles": ["Paris", "Nantes"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_167",
+      "question": "In which direction is Toulouse from Paris?",
+      "ground_truth": "South",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Paris", "Toulouse"],
+        "requires_spatial": true,
+        "relevant_articles": ["Paris", "Toulouse"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_168",
+      "question": "In which direction is Nice from Paris?",
+      "ground_truth": "Southeast",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Paris", "Nice"],
+        "requires_spatial": true,
+        "relevant_articles": ["Paris", "Nice"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_169",
+      "question": "In which direction is Rennes from Paris?",
+      "ground_truth": "West",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": ["Paris", "Rennes"],
+        "requires_spatial": true,
+        "relevant_articles": ["Paris", "Rennes"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_170",
+      "question": "In which direction is Marseille from Lyon?",
+      "ground_truth": "South",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Lyon", "Marseille"],
+        "requires_spatial": true,
+        "relevant_articles": ["Lyon", "Marseille"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_171",
+      "question": "In which direction is Nice from Marseille?",
+      "ground_truth": "East",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": ["Marseille", "Nice"],
+        "requires_spatial": true,
+        "relevant_articles": ["Marseille", "Nice"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_172",
+      "question": "In which direction is Toulouse from Lyon?",
+      "ground_truth": "West",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Lyon", "Toulouse"],
+        "requires_spatial": true,
+        "relevant_articles": ["Lyon", "Toulouse"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_173",
+      "question": "In which direction is Bordeaux from Toulouse?",
+      "ground_truth": "North",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Toulouse", "Bordeaux"],
+        "requires_spatial": true,
+        "relevant_articles": ["Toulouse", "Bordeaux"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_174",
+      "question": "In which direction is Montpellier from Paris?",
+      "ground_truth": "South",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Paris", "Montpellier"],
+        "requires_spatial": true,
+        "relevant_articles": ["Paris", "Montpellier"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_175",
+      "question": "In which direction is Grenoble from Lyon?",
+      "ground_truth": "Southeast",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Lyon", "Grenoble"],
+        "requires_spatial": true,
+        "relevant_articles": ["Lyon", "Grenoble"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_176",
+      "question": "In which direction is Strasbourg from Lyon?",
+      "ground_truth": "Northeast",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Lyon", "Strasbourg"],
+        "requires_spatial": true,
+        "relevant_articles": ["Lyon", "Strasbourg"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_177",
+      "question": "In which direction is Nantes from Bordeaux?",
+      "ground_truth": "North",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Bordeaux", "Nantes"],
+        "requires_spatial": true,
+        "relevant_articles": ["Bordeaux", "Nantes"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_178",
+      "question": "In which direction is Lille from Strasbourg?",
+      "ground_truth": "West",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Strasbourg", "Lille"],
+        "requires_spatial": true,
+        "relevant_articles": ["Strasbourg", "Lille"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_179",
+      "question": "In which direction is Toulouse from Nice?",
+      "ground_truth": "West",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Nice", "Toulouse"],
+        "requires_spatial": true,
+        "relevant_articles": ["Nice", "Toulouse"],
+        "relevant_chunks": []
+      }
+    },
+    {
+      "id": "q_180",
+      "question": "In which direction is Montpellier from Marseille?",
+      "ground_truth": "West",
+      "category": "retrieval_spatiale_direction",
+      "task_type": "retrieval",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": ["Marseille", "Montpellier"],
+        "requires_spatial": true,
+        "relevant_articles": ["Marseille", "Montpellier"],
+        "relevant_chunks": []
+      }
+    }
+  ]
+}
