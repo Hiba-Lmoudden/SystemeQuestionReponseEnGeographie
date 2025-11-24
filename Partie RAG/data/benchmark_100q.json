@@ -1,0 +1,1430 @@
+{
+  "questions": [
+    {
+      "id": "q_001",
+      "question": "Which country is known as the Land of the Rising Sun?",
+      "ground_truth": "Japan",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_002",
+      "question": "Where can you find the Colosseum?",
+      "ground_truth": "Rome",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_003",
+      "question": "What is the capital of Egypt?",
+      "ground_truth": "Cairo",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_004",
+      "question": "What is the capital of Brazil?",
+      "ground_truth": "Brasilia",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_005",
+      "question": "Which continent is known as the Dark Continent?",
+      "ground_truth": "Africa",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_006",
+      "question": "Which ocean is the largest in the world?",
+      "ground_truth": "Pacific Ocean",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_007",
+      "question": "Which country is home to the Amazon rainforest?",
+      "ground_truth": "Brazil",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_008",
+      "question": "What is the capital of Italy?",
+      "ground_truth": "Rome",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_009",
+      "question": "Which city has the largest population in the world?",
+      "ground_truth": "Tokyo",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_010",
+      "question": "What is the capital of India?",
+      "ground_truth": "New Delhi",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_011",
+      "question": "In which city can you find the Statue of Liberty?",
+      "ground_truth": "New York City",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_012",
+      "question": "What is the capital of Spain?",
+      "ground_truth": "Madrid",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_013",
+      "question": "What is the largest country in Africa by area?",
+      "ground_truth": "Algeria",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_014",
+      "question": "What is the capital of Japan?",
+      "ground_truth": "Tokyo",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_015",
+      "question": "Where is Machu Picchu located?",
+      "ground_truth": "Peru",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_016",
+      "question": "Which continent is known as the Dark Continent?",
+      "ground_truth": "Africa",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_017",
+      "question": "What is the capital of Japan?",
+      "ground_truth": "Tokyo",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_018",
+      "question": "What is the capital of France?",
+      "ground_truth": "Paris",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_019",
+      "question": "Which country is home to the Amazon rainforest?",
+      "ground_truth": "Brazil",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_020",
+      "question": "Which city is known as the Big Apple?",
+      "ground_truth": "New York City",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_021",
+      "question": "What is the capital of Brazil?",
+      "ground_truth": "Brasilia",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_022",
+      "question": "Which country has the Eiffel Tower?",
+      "ground_truth": "France",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_023",
+      "question": "What is the capital of Spain?",
+      "ground_truth": "Madrid",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_024",
+      "question": "What is the capital of Japan?",
+      "ground_truth": "Tokyo",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_025",
+      "question": "What is the capital of Australia?",
+      "ground_truth": "Canberra",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_026",
+      "question": "What is the height of Mont Blanc?",
+      "ground_truth": "4807 m",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Mont Blanc"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_027",
+      "question": "What is the length of the Seine river?",
+      "ground_truth": "777 km",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "Seine"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_028",
+      "question": "What is the approximate population of France?",
+      "ground_truth": "68 million",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "France"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_029",
+      "question": "How many administrative departments are there in Metropolitan France?",
+      "ground_truth": "96",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "France"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_030",
+      "question": "What is the height of the Eiffel Tower?",
+      "ground_truth": "330 m",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Eiffel Tower"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_031",
+      "question": "What is the length of the Loire river?",
+      "ground_truth": "1006 km",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "Loire"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_032",
+      "question": "What is the land area of Metropolitan France?",
+      "ground_truth": "551,695 km2",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "France"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_033",
+      "question": "What is the population of Paris (intra-muros)?",
+      "ground_truth": "2.1 million",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Paris"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_034",
+      "question": "What is the altitude of the Puy de Dome?",
+      "ground_truth": "1465 m",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Puy de Dome"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_035",
+      "question": "What is the length of the Rhone river?",
+      "ground_truth": "812 km",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "Rhone"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_036",
+      "question": "How many regions are there in Metropolitan France?",
+      "ground_truth": "13",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "France"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_037",
+      "question": "What is the height of the Millau Viaduct?",
+      "ground_truth": "343 m",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "Millau Viaduct"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_038",
+      "question": "What is the population of Marseille?",
+      "ground_truth": "870,000",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Marseille"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_039",
+      "question": "What is the population of Lyon?",
+      "ground_truth": "520,000",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Lyon"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_040",
+      "question": "What is the height of the Dune of Pilat?",
+      "ground_truth": "106 m",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Dune of Pilat"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_041",
+      "question": "What is the length of the Garonne river?",
+      "ground_truth": "529 km",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "Garonne"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_042",
+      "question": "How many countries border Metropolitan France?",
+      "ground_truth": "8",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "France"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_043",
+      "question": "What is the maximum depth of Lake Geneva?",
+      "ground_truth": "310 m",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "Lake Geneva"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_044",
+      "question": "What is the length of the French Riviera coastline?",
+      "ground_truth": "120 km",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "French Riviera"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_045",
+      "question": "What is the altitude of Courchevel 1850?",
+      "ground_truth": "1850 m",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Courchevel"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_046",
+      "question": "What is the population of the Greater Paris area (Ile-de-France)?",
+      "ground_truth": "12 million",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "Ile-de-France"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_047",
+      "question": "How long is the Channel Tunnel?",
+      "ground_truth": "50 km",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Channel Tunnel"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_048",
+      "question": "What is the height of the Mont Saint-Michel (including statue)?",
+      "ground_truth": "157 m",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "Mont Saint-Michel"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_049",
+      "question": "How many bridges cross the Seine in Paris?",
+      "ground_truth": "37",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "Seine",
+          "Paris"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_050",
+      "question": "What is the surface area of Corsica?",
+      "ground_truth": "8,722 km2",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "Corsica"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_051",
+      "question": "What is the distance between Paris and Lyon?",
+      "ground_truth": "392 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Paris",
+          "Lyon"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_052",
+      "question": "What is the distance between Paris and Marseille?",
+      "ground_truth": "660 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Paris",
+          "Marseille"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_053",
+      "question": "What is the distance between Bordeaux and Toulouse?",
+      "ground_truth": "245 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Bordeaux",
+          "Toulouse"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_054",
+      "question": "What is the distance between Lille and Paris?",
+      "ground_truth": "204 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Lille",
+          "Paris"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_055",
+      "question": "What is the distance between Strasbourg and Paris?",
+      "ground_truth": "396 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Strasbourg",
+          "Paris"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_056",
+      "question": "What is the distance between Nantes and Rennes?",
+      "ground_truth": "100 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Nantes",
+          "Rennes"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_057",
+      "question": "What is the distance between Nice and Monaco?",
+      "ground_truth": "13 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Nice",
+          "Monaco"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_058",
+      "question": "What is the distance between Lyon and Grenoble?",
+      "ground_truth": "93 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Lyon",
+          "Grenoble"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_059",
+      "question": "What is the distance between Toulouse and Montpellier?",
+      "ground_truth": "196 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Toulouse",
+          "Montpellier"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_060",
+      "question": "What is the distance between Brest and Paris?",
+      "ground_truth": "505 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "Brest",
+          "Paris"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_061",
+      "question": "What is the distance between Paris and London?",
+      "ground_truth": "344 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Paris",
+          "London"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_062",
+      "question": "What is the distance between Paris and Brussels?",
+      "ground_truth": "264 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Paris",
+          "Brussels"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_063",
+      "question": "What is the distance between Marseille and Nice?",
+      "ground_truth": "159 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Marseille",
+          "Nice"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_064",
+      "question": "What is the distance between Lyon and Geneva?",
+      "ground_truth": "112 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Lyon",
+          "Geneva"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_065",
+      "question": "What is the distance between Bordeaux and Paris?",
+      "ground_truth": "500 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Bordeaux",
+          "Paris"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_066",
+      "question": "What is the distance between Nantes and Paris?",
+      "ground_truth": "342 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Nantes",
+          "Paris"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_067",
+      "question": "What is the distance between Montpellier and Marseille?",
+      "ground_truth": "126 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Montpellier",
+          "Marseille"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_068",
+      "question": "What is the distance between Strasbourg and Lyon?",
+      "ground_truth": "384 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "Strasbourg",
+          "Lyon"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_069",
+      "question": "What is the distance between Lille and Brussels?",
+      "ground_truth": "93 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Lille",
+          "Brussels"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_070",
+      "question": "What is the distance between Toulouse and Barcelona?",
+      "ground_truth": "253 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "Toulouse",
+          "Barcelona"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_071",
+      "question": "What is the distance between Dijon and Lyon?",
+      "ground_truth": "174 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Dijon",
+          "Lyon"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_072",
+      "question": "What is the distance between Rouen and Paris?",
+      "ground_truth": "112 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Rouen",
+          "Paris"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_073",
+      "question": "What is the distance between Reims and Paris?",
+      "ground_truth": "130 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Reims",
+          "Paris"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_074",
+      "question": "What is the distance between Rennes and Brest?",
+      "ground_truth": "210 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Rennes",
+          "Brest"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_075",
+      "question": "What is the distance between Biarritz and Bordeaux?",
+      "ground_truth": "170 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Biarritz",
+          "Bordeaux"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_076",
+      "question": "What is the direction of Lille relative to Paris?",
+      "ground_truth": "North",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Lille",
+          "Paris"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_077",
+      "question": "What is the direction of Marseille relative to Paris?",
+      "ground_truth": "South",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Marseille",
+          "Paris"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_078",
+      "question": "What is the direction of Strasbourg relative to Paris?",
+      "ground_truth": "East",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Strasbourg",
+          "Paris"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_079",
+      "question": "What is the direction of Brest relative to Paris?",
+      "ground_truth": "West",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Brest",
+          "Paris"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_080",
+      "question": "What is the direction of Nice relative to Lyon?",
+      "ground_truth": "South-East",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Nice",
+          "Lyon"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_081",
+      "question": "What is the direction of Bordeaux relative to Toulouse?",
+      "ground_truth": "North-West",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Bordeaux",
+          "Toulouse"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_082",
+      "question": "Where is Corsica located relative to Nice?",
+      "ground_truth": "South-East",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Corsica",
+          "Nice"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_083",
+      "question": "What is the direction of Nantes relative to Paris?",
+      "ground_truth": "South-West",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Nantes",
+          "Paris"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_084",
+      "question": "What is the direction of Belgium relative to France?",
+      "ground_truth": "North-East",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Belgium",
+          "France"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_085",
+      "question": "What is the direction of Spain relative to France?",
+      "ground_truth": "South-West",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Spain",
+          "France"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_086",
+      "question": "What is the direction of Lyon relative to Paris?",
+      "ground_truth": "South-East",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Lyon",
+          "Paris"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_087",
+      "question": "What is the direction of Toulouse relative to Paris?",
+      "ground_truth": "South",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Toulouse",
+          "Paris"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_088",
+      "question": "What is the direction of London relative to Paris?",
+      "ground_truth": "North-West",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "London",
+          "Paris"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_089",
+      "question": "What is the direction of Geneva relative to Lyon?",
+      "ground_truth": "North-East",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Geneva",
+          "Lyon"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_090",
+      "question": "What is the direction of Italy relative to France?",
+      "ground_truth": "South-East",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Italy",
+          "France"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_091",
+      "question": "What is the direction of Germany relative to France?",
+      "ground_truth": "North-East",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Germany",
+          "France"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_092",
+      "question": "What is the direction of the Atlantic Ocean relative to Bordeaux?",
+      "ground_truth": "West",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Atlantic Ocean",
+          "Bordeaux"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_093",
+      "question": "What is the direction of the Mediterranean Sea relative to Marseille?",
+      "ground_truth": "South",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Mediterranean Sea",
+          "Marseille"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_094",
+      "question": "What is the direction of Rennes relative to Nantes?",
+      "ground_truth": "North",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Rennes",
+          "Nantes"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_095",
+      "question": "What is the direction of Montpellier relative to Toulouse?",
+      "ground_truth": "East",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Montpellier",
+          "Toulouse"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_096",
+      "question": "What is the direction of Calais relative to Dover (UK)?",
+      "ground_truth": "South-East",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "hard",
+        "entities": [
+          "Calais",
+          "Dover"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_097",
+      "question": "What is the direction of Le Havre relative to Paris?",
+      "ground_truth": "North-West",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Le Havre",
+          "Paris"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_098",
+      "question": "What is the direction of Grenoble relative to Lyon?",
+      "ground_truth": "South-East",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Grenoble",
+          "Lyon"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_099",
+      "question": "What is the direction of Biarritz relative to Bordeaux?",
+      "ground_truth": "South-West",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "medium",
+        "entities": [
+          "Biarritz",
+          "Bordeaux"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_100",
+      "question": "What is the direction of Switzerland relative to France?",
+      "ground_truth": "East",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "difficulty": "easy",
+        "entities": [
+          "Switzerland",
+          "France"
+        ],
+        "requires_spatial": true
+      }
+    }
+  ]
+}

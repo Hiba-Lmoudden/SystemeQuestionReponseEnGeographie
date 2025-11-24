@@ -1,0 +1,4 @@
+prompt,exact_match,f1,faithfulness,hallucination
+Chain-of-Thought,0.625,0.02,0.625,0.375
+Constrained,0.3,0.082,0.3,0.7
+Simple,0.675,0.037,0.675,0.325
