@@ -1,4 +1,0 @@
-model,Global Success,Exact Match,Numerical Acc,Directional Acc,Hallucination Rate,Latency (s)
-Gemma-7B,0.52,0.42,0.12,0.17,0.48,2.6229635071754456
-Llama-2-7B,0.61,0.42,0.23,0.15,0.39,2.7801030015945436
-Mistral-7B,0.65,0.43,0.27,0.16,0.35,3.9516309309005737

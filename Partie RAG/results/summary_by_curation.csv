@@ -1,0 +1,7 @@
+curation,prompt,exact_match,faithfulness
+Naive,Chain-of-Thought,0.6,0.6
+Naive,Constrained,0.3,0.3
+Naive,Simple,0.6,0.6
+Reranking,Chain-of-Thought,0.65,0.65
+Reranking,Constrained,0.3,0.3
+Reranking,Simple,0.75,0.75

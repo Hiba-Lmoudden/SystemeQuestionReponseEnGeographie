@@ -1,0 +1,4 @@
+category,prompt,exact_match,numerical,directional
+factuelle_simple,Chain-of-Thought,0.625,0.0,0.0
+factuelle_simple,Constrained,0.3,0.0,0.0
+factuelle_simple,Simple,0.675,0.0,0.0
