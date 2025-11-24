@@ -1,6 +1,6 @@
-<h1>Geo-Bench : Évaluation des LLMs sur la Géographie (Phase 1)</h1>
+<h1>Système Question Réponse En Géographie : Évaluation des LLMs sur la Géographie (Phase 1)</h1>
 
-Ce projet s'inscrit dans le cadre du module GeoR2LLMs (Master 2 IA). L'objectif de cette première phase est d'évaluer les capacités intrinsèques des modèles de langage (LLMs) open-source sur des tâches de géographie, afin de démontrer leurs limites et de justifier l'approche RAG (Retrieval-Augmented Generation).
+L'objectif de cette première phase est d'évaluer les capacités intrinsèques des modèles de langage (LLMs) open-source sur des tâches de géographie, afin de démontrer leurs limites et de justifier l'approche RAG (Retrieval-Augmented Generation).
 
 <h2>Structure du Projet</h2>
 
