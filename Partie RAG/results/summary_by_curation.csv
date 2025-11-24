@@ -1,7 +1,7 @@
-curation,prompt,exact_match,faithfulness
-Naive,Chain-of-Thought,0.6,0.6
-Naive,Constrained,0.3,0.3
-Naive,Simple,0.6,0.6
-Reranking,Chain-of-Thought,0.65,0.65
-Reranking,Constrained,0.3,0.3
-Reranking,Simple,0.75,0.75
+curation,prompt,score_final,exact_match,numerical,hallucination
+Naive,Chain-of-Thought,0.154,0.462,0.0,0.846
+Naive,Constrained,0.615,0.538,0.462,0.385
+Naive,Simple,0.692,0.615,0.538,0.308
+Reranking,Chain-of-Thought,0.231,0.615,0.077,0.769
+Reranking,Constrained,0.615,0.538,0.462,0.385
+Reranking,Simple,0.692,0.538,0.538,0.308

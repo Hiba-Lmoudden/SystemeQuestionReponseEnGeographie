@@ -1,4 +1,10 @@
-category,prompt,exact_match,numerical,directional
-factuelle_simple,Chain-of-Thought,0.625,0.0,0.0
-factuelle_simple,Constrained,0.3,0.0,0.0
-factuelle_simple,Simple,0.675,0.0,0.0
+category,prompt,score_final,exact_match,numerical,directional
+factuelle_numerique,Chain-of-Thought,0.056,0.444,0.056,0.0
+factuelle_numerique,Constrained,0.556,0.444,0.556,0.0
+factuelle_numerique,Simple,0.556,0.5,0.556,0.0
+factuelle_simple,Chain-of-Thought,1.0,1.0,0.0,0.0
+factuelle_simple,Constrained,1.0,1.0,0.0,0.0
+factuelle_simple,Simple,1.0,1.0,0.0,0.0
+spatiale_distance,Chain-of-Thought,0.0,0.5,0.0,0.0
+spatiale_distance,Constrained,0.5,0.5,0.5,0.0
+spatiale_distance,Simple,1.0,0.5,1.0,0.0
