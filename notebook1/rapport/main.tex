@@ -191,7 +191,7 @@ Les modèles tendent à être très confiants même lorsqu'ils se trompent.
 
 \section{Conclusion et Perspectives}
 
-Cette première phase d'évaluation confirme les hypothèses posées dans notre rapport bibliographique \cite{geor2llms}. 
+Cette première phase d'évaluation confirme les hypothèses posées dans notre rapport bibliographique. 
 
 \textbf{Observation Principale :} Les LLMs "Vanilla" (seuls) sont excellents pour la culture générale (Exact Match $> 40\%$) mais \textbf{incompétents pour la géographie technique} (Numerical Accuracy $< 30\%$, Directional Accuracy $< 20\%$). Ils ne possèdent pas de module de calcul géométrique interne.
 
@@ -200,10 +200,5 @@ Cette première phase d'évaluation confirme les hypothèses posées dans notre 
     \item \textbf{RAG (Retrieval-Augmented Generation) :} Pour fournir les données factuelles précises (profondeur des lacs, nombre de départements) que le modèle ne connaît pas par cœur.
     \item \textbf{Module Spatial Déterministe :} Pour calculer les distances et directions par formule mathématique (Haversine, Azimut) plutôt que de laisser le LLM les deviner.
 \end{enumerate}
-
-\begin{thebibliography}{9}
-\bibitem{geor2llms}
-Hiba L., Feras M., et al. \textit{Un Système Question-Réponse en Géographie - Rapport Bibliographique}, Université Toulouse III, 2025.
-\end{thebibliography}
 
 \end{document}
