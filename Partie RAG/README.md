@@ -153,7 +153,7 @@ Re-scorer les 5 documents avec un Cross-Encoder et prendre les 3 meilleurs.
 
 ## Protocole de validation des données
 
-### ⚠️ Problème critique identifié : Incompatibilité corpus-benchmark
+### Problème critique identifié : Incompatibilité corpus-benchmark
 
 #### Constat initial
 
@@ -178,7 +178,7 @@ Faithfulness : ✗ Échec (réponse non basée sur le contexte)
 
 ---
 
-### 🔍 Notre démarche d'investigation (étape par étape)
+### Notre démarche d'investigation (étape par étape)
 
 #### Étape 1 : Analyse de l'architecture héritée
 
@@ -299,7 +299,7 @@ Recherche dans le corpus :
 
 ---
 
-### 🎯 Justification méthodologique : Pourquoi 13 questions ?
+### Justification méthodologique : Pourquoi 13 questions ?
 
 #### Argument 1 : Principe fondamental du RAG
 
@@ -375,7 +375,7 @@ Un système RAG a **3 composants** indépendants :
 
 ---
 
-### 📊 Impact du filtrage sur les résultats
+### Impact du filtrage sur les résultats
 
 #### Comparaison avant/après filtrage
 
@@ -411,7 +411,7 @@ Interprétation : "Le système fonctionne bien pour ce qu'il contient"
 
 ---
 
-### ✅ Conclusion du protocole de validation
+### Conclusion du protocole de validation
 
 Notre démarche en 4 étapes (analyse architecture → filtrage naïf → vérification exhaustive → validation) nous a permis de :
 
@@ -444,7 +444,7 @@ Notre démarche en 4 étapes (analyse architecture → filtrage naïf → vérif
 
 ### Analyse par catégorie
 
-#### Questions factuelles simples (100% de précision) ✅
+#### Questions factuelles simples (100% de précision) 
 
 | Question | Score |
 |----------|-------|
@@ -453,7 +453,7 @@ Notre démarche en 4 étapes (analyse architecture → filtrage naïf → vérif
 
 **Pourquoi ?** Les réponses sont courtes et directes, le retrieval trouve immédiatement le bon chunk.
 
-#### Questions numériques (55.6% de précision) ⚠️
+#### Questions numériques (55.6% de précision) 
 
 **Exemple de succès** :
 - Question : "What is the length of the Seine river?"
@@ -469,7 +469,7 @@ Notre démarche en 4 étapes (analyse architecture → filtrage naïf → vérif
 
 **Pourquoi Chain-of-Thought échoue ?** Le modèle génère trop de texte explicatif et "noie" le nombre exact.
 
-#### Questions de distance (100% avec Simple) ✅
+#### Questions de distance (100% avec Simple) 
 
 | Question | Simple | Constrained | CoT |
 |----------|--------|-------------|-----|
@@ -480,7 +480,7 @@ Notre démarche en 4 étapes (analyse architecture → filtrage naïf → vérif
 
 ### Comparaison des prompts
 
-#### 1. Simple (Gagnant) 🏆
+#### 1. Simple (Gagnant) 
 - **Score Final** : 69.2%
 - **Hallucination** : 30.8%
 - **Forces** : Concis, extrait bien les nombres, faible hallucination
@@ -513,8 +513,8 @@ Notre démarche en 4 étapes (analyse architecture → filtrage naïf → vérif
 **Problème identifié** :
 - Ground truth : "777 km"
 - Réponse LLM : "777 kilometers"
-- Ancien Exact Match : **0%** ❌
-- Nouveau Exact Match : **100%** ✅ (après normalisation)
+- Ancien Exact Match : **0%** 
+- Nouveau Exact Match : **100%** (après normalisation)
 
 **Solution implémentée** :
 ```python
@@ -656,11 +656,8 @@ Partie RAG/
 
 ## Contact et contributions
 
-**Auteur** : Mohamed Diallo
 **Projet** : GoR2LLMs
 
 ---
-
-
 
 **Dernière mise à jour** : Lundi 24 Novembre 2025
