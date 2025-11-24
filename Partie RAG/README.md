@@ -658,12 +658,9 @@ Partie RAG/
 
 **Auteur** : Mohamed Diallo
 **Projet** : GoR2LLMs
-**Institution** : [Votre université]
-
-Pour toute question ou suggestion : [Votre email]
 
 ---
 
-**Licence** : MIT (adapter selon votre projet)
 
-**Dernière mise à jour** : Novembre 2024
+
+**Dernière mise à jour** : Lundi 24 Novembre 2025
