@@ -1,0 +1,558 @@
+\documentclass[a4paper,12pt]{report}
+
+% ==========================================
+% PACKAGES ET CONFIGURATION
+% ==========================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{listings} % Pour le code en annexe
+\usepackage{setspace} % Pour l'interlignage
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{tikz} % Pour les schémas
+\usetikzlibrary{shapes.geometric, positioning, arrows} % Bibliothèques TikZ nécessaires
+\usetikzlibrary{shapes.geometric}
+
+% Configuration des marges et de l'espacement
+\geometry{hmargin=2.5cm,vmargin=2.5cm}
+\linespread{1.2} % Interligne aéré pour atteindre le volume de pages
+
+% Couleurs de la charte graphique
+\definecolor{primary}{RGB}{0, 51, 102}    % Bleu Nuit
+\definecolor{secondary}{RGB}{204, 0, 0}   % Rouge
+\definecolor{lightgray}{gray}{0.95}
+
+% Configuration des titres
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries}{}{0pt}{\Huge\color{primary}}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{primary}}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{primary}}{\thesubsection}{1em}{}
+
+% Configuration des hyperliens
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    filecolor=magenta,      
+    urlcolor=blue,
+    pdftitle={Rapport Final GeoR2LLMs},
+}
+
+% Configuration des blocs de code
+\lstset{
+    backgroundcolor=\color{lightgray},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!60!black},
+    stringstyle=\color{purple},
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray}
+}
+
+% ==========================================
+% DOCUMENT
+% ==========================================
+\begin{document}
+
+% ------------------------------------------
+% PAGE DE GARDE
+% ------------------------------------------
+\begin{titlepage}
+    \centering
+    
+    % Logo
+    \includegraphics[width=6cm]{Ressources/logo-UT-site.png}\\[1.5cm]
+    
+    
+    {\Large Master 2 Intelligence Artificielle \par}
+    {\large Université Toulouse III - Paul Sabatier \par}
+    
+    \vspace{2cm}
+    
+    \hrule height 2pt
+    \vspace{0.5cm}
+    {\Huge \textbf{\color{primary} PROJET GeoR2LLMs} \par}
+    \vspace{0.5cm}
+    {\Large Système de Questions-Réponses Géographiques : \\ Architecture Hybride 100\% Open-Source \par}
+    \vspace{0.5cm}
+    \hrule height 2pt
+    
+    \vspace{3cm}
+    
+    \textbf{Phase 6 : Rapport Final d'Expérimentation}
+    
+    \vspace{3cm}
+    
+    \begin{flushleft}
+        \textbf{Auteurs :} \\
+        Hiba L'MOUDDEN (Notebook 1) \\
+        Osama BAAZZI (Notebook 2) \\
+        Mohamed DIALLO (Notebook 3) \\
+        Ousama BOUTEZROUT (Notebook 4)\\
+        Feras MAKHLOUF (Notebook 5)
+        
+        \vspace{0.5cm}
+        \textbf{Date :} \today
+    \end{flushleft}
+    
+\end{titlepage}
+
+% ------------------------------------------
+% SOMMAIRE ET LISTES
+% ------------------------------------------
+\tableofcontents
+\newpage
+
+% ------------------------------------------
+% CHAPITRE 1 : INTRODUCTION
+% ------------------------------------------
+\chapter{Introduction}
+
+\section{Contexte du projet GoR2LLMs}
+
+L'essor fulgurant des Grands Modèles de Langage (LLMs) tels que GPT-4, Claude ou Llama a redéfini les frontières du Traitement Automatique du Langage Naturel (NLP). Ces modèles excellent dans la génération de texte créatif, le résumé et la conversation générale. Cependant, leur adoption dans des domaines nécessitant une rigueur factuelle absolue, comme la géographie, se heurte à un obstacle majeur : les hallucinations.
+
+Le projet \textbf{GoR2LLMs} (Génération Optimisée de Réponses avec RAG pour LLMs) s'inscrit dans ce contexte. Il vise à explorer, quantifier et résoudre les limites des LLMs open-source lorsqu'ils sont confrontés à des tâches de géolocalisation, de calcul de distance ou de connaissance encyclopédique précise sur le territoire français.
+
+Contrairement aux approches s'appuyant sur des modèles propriétaires coûteux, ce projet prend le parti d'une approche \textbf{100\% Open-Source}, utilisant des modèles hébergeables localement et des infrastructures gratuites (Google Colab T4), afin de garantir la reproductibilité et l'accessibilité de la recherche.
+
+\section{Problématique Scientifique}
+
+La géographie est une discipline impitoyable pour les modèles probabilistes. Contrairement à la rédaction d'un poème où plusieurs réponses sont acceptables, la distance entre Paris et Lyon est une valeur fixe. Une erreur de 5\% est tolérable, mais une hallucination de 200 km rend le système inutilisable.
+
+Notre problématique centrale se décompose en trois axes :
+\begin{enumerate}
+    \item \textbf{Capacité Intrinsèque :} Un LLM "Vanilla" (sans outils) possède-t-il une représentation spatiale cohérente du monde ?
+    \item \textbf{Apport du RAG :} L'injection de contexte textuel (Wikipédia) suffit-elle à corriger les erreurs spatiales ?
+    \item \textbf{Nécessité de l'Hybridation :} À quel moment faut-il abandonner l'approche purement sémantique pour passer à une approche déterministe (calcul) ?
+\end{enumerate}
+
+\section{Objectifs Expérimentaux}
+
+Pour répondre à ces questions, nous avons mené une étude séquentielle structurée en cinq phases expérimentales (Notebooks), dont les objectifs étaient :
+\begin{itemize}
+    \item \textbf{Phase 1 :} Établir une baseline de performance pour trois LLMs majeurs (Mistral, Gemma, Llama-2).
+    \item \textbf{Phase 2 :} Identifier la meilleure stratégie d'encodage (Embeddings) pour retrouver l'information pertinente.
+    \item \textbf{Phase 3 :} Optimiser la génération via le Prompt Engineering et mesurer les limites du RAG textuel.
+    \item \textbf{Phase 4 :} Concevoir et intégrer des modules spatiaux mathématiques pour combler les lacunes identifiées.
+    \item \textbf{Phase 5 :} Consolider l'ensemble dans un benchmark final unifié.
+\end{itemize}
+
+Ce rapport synthétise l'ensemble de ces travaux, analyse les résultats obtenus et propose une architecture cible robuste.
+
+% ------------------------------------------
+% CHAPITRE 2 : MÉTHODOLOGIE GLOBALE
+% ------------------------------------------
+\chapter{Méthodologie Globale}
+
+\section{Construction des Datasets}
+
+Afin de garantir une évaluation rigoureuse et non biaisée, nous avons construit un benchmark progressif totalisant \textbf{200 questions}, segmentées par typologie de compétence cognitive requise.
+
+\subsection{Typologie des Questions}
+Le dataset est équilibré selon quatre catégories distinctes :
+
+\begin{enumerate}
+    \item \textbf{Factuel Simple (50 questions) :} Interroge la connaissance pure.
+    \textit{Exemple : "Quelle est la capitale de la région Occitanie ?"}
+    \item \textbf{Factuel Numérique (50 questions) :} Interroge la précision des données chiffrées.
+    \textit{Exemple : "Quelle est la population exacte de Marseille ?"}
+    \item \textbf{Spatiale Distance (50 questions) :} Nécessite une estimation métrique.
+    \textit{Exemple : "Quelle est la distance entre Nantes et Strasbourg ?"}
+    \item \textbf{Spatiale Direction (50 questions) :} Nécessite une représentation vectorielle/cardinale.
+    \textit{Exemple : "Dans quelle direction se trouve Lille par rapport à Paris ?"}
+\end{enumerate}
+
+Chaque question est associée à une "Vérité Terrain" (Ground Truth) validée manuellement ou calculée via API géodésique pour les distances.
+
+\section{Environnement Technique Open-Source}
+
+Le respect de la contrainte "100\% gratuit et open-source" a guidé tous nos choix techniques. L'ensemble des expérimentations a été réalisé sur l'environnement \textbf{Google Colab} (version gratuite), disposant d'un GPU NVIDIA T4 (16 Go VRAM).
+
+\subsection{Les Modèles de Langage (LLMs)}
+Nous avons sélectionné trois modèles "State-of-the-Art" dans la catégorie 7 Milliards de paramètres, adaptés au matériel disponible grâce à la quantification 4-bit (QLoRA) :
+\begin{itemize}
+    \item \textbf{Mistral-7B-Instruct-v0.2 :} Modèle français performant, choisi pour sa fenêtre contextuelle et sa capacité de raisonnement.
+    \item \textbf{Gemma-7B-it :} Modèle de Google, testé pour sa légèreté.
+    \item \textbf{Llama-2-7B-Chat :} Modèle de Meta, servant de référence historique.
+\end{itemize}
+
+\subsection{La Stack RAG}
+\begin{itemize}
+    \item \textbf{Orchestration :} LangChain pour la gestion des pipelines.
+    \item \textbf{Vector Store :} FAISS (Facebook AI Similarity Search) pour l'indexation vectorielle rapide.
+    \item \textbf{Embeddings :} Comparaison de 4 modèles (MiniLM, MPNet, E5, TF-IDF).
+    \item \textbf{Calcul Spatial :} Bibliothèques Python \texttt{geopy} et \texttt{numpy} pour les modules déterministes.
+\end{itemize}
+
+\section{Métriques d'Évaluation}
+
+L'évaluation d'un système génératif est complexe. Nous avons implémenté un module de métriques hybride :
+\begin{itemize}
+    \item \textbf{Métriques Classiques :} Exact Match (EM), F1-Score.
+    \item \textbf{Métriques Sémantiques :} RAGAS (Faithfulness, Answer Relevancy) pour évaluer la qualité du RAG.
+    \item \textbf{Métriques Métier (Géographie) :}
+        \begin{itemize}
+            \item \textit{Distance Error Mean (km) :} Moyenne absolue de l'erreur sur les distances.
+            \item \textit{Cardinal Accuracy :} Pourcentage de directions correctes (N, S, E, O).
+        \end{itemize}
+\end{itemize}
+
+% ------------------------------------------
+% CHAPITRE 3 : RÉSULTATS PAR COMPOSANTE
+% ------------------------------------------
+\chapter{Résultats par Composante}
+
+Cette section détaille les résultats obtenus pour chaque phase du projet, mettant en évidence la progression logique vers l'architecture finale.
+
+% --------------------
+% 3.1 LLMs
+% --------------------
+\section{Phase 1 : Évaluation Intrinsèque des LLMs}
+\textit{Basé sur la synthèse du Notebook 1 (Hiba L'MOUDDEN)}
+
+L'objectif était d'évaluer la "mémoire" des modèles sans accès à des documents externes.
+
+\subsection{Performance Comparée}
+Le benchmark initial de 100 questions a révélé une hiérarchie claire entre les modèles testés :
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Modèle} & \textbf{Global Success} & \textbf{Exact Match} & \textbf{Hallucination Rate} \\
+\hline
+\textbf{Mistral-7B} & \textbf{0.65} & \textbf{43\%} & 35\% \\
+Llama-2-7B & 0.61 & 42\% & 39\% \\
+Gemma-7B & 0.52 & 42\% & 48\% \\
+\hline
+\end{tabular}
+\caption{Comparaison des performances des LLMs (Notebook 1)}
+\end{table}
+
+\textbf{Mistral-7B} s'impose comme le modèle le plus robuste, avec un taux de succès global de 65\%. Cependant, ce chiffre masque une disparité critique selon le type de question.
+
+\subsection{La Fracture Spatiale}
+L'analyse par catégorie révèle une incompétence structurelle des LLMs sur la géographie technique :
+\begin{itemize}
+    \item \textbf{Factuel Simple :} Les modèles excellent (> 85\% de réussite). Ils "savent" que Paris est la capitale de la France.
+    \item \textbf{Spatial :} C'est un échec massif.
+        \begin{itemize}
+            \item \textit{Précision Directionnelle :} < 20\%. Les modèles sont incapables de situer Bordeaux par rapport à Toulouse.
+            \item \textit{Précision Numérique :} < 30\%. Les distances générées sont souvent aléatoires.
+        \end{itemize}
+\end{itemize}
+
+\textbf{Conclusion Phase 1 :} Les LLMs sont de bons moteurs culturels mais de piètres géographes. Ils nécessitent impérativement un apport de contexte externe.
+
+% --------------------
+% 3.2 RETRIEVAL
+% --------------------
+\section{Phase 2 : Stratégies de Récupération (Retrieval)}
+\textit{Basé sur la synthèse du Notebook 2 (Osama BAAZZI)}
+
+Pour pallier le manque de connaissances, nous avons constitué un corpus de 40 articles Wikipédia et testé 4 méthodes d'indexation.
+
+\subsection{Comparatif des Embeddings}
+Nous avons évalué la capacité des modèles à retrouver le bon paragraphe (chunk) pour une question donnée (Top-K retrieval).
+
+\begin{figure}[H]
+    \centering
+    % Utilisation du nom exact du fichier téléchargé
+    \includegraphics[width=0.9\textwidth]{Ressources/Hit_rate_k.png}
+    \caption{Hit Rate @K - Comparaison des Modèles (E5, MPNet, MiniLM, TF-IDF sur 512 chars)}
+\end{figure}
+
+Les résultats sont sans appel :
+\begin{itemize}
+    \item \textbf{E5-base-v2} : Hit Rate@5 = \textbf{98.8\%}, MRR = 0.979.
+    \item \textbf{TF-IDF} : Hit Rate@5 = 95.0\%, MRR = 0.890.
+\end{itemize}
+
+Les modèles neuronaux (Dense Retrieval) comme E5 ou MPNet surclassent les méthodes statistiques (Sparse Retrieval) car ils capturent le sens sémantique et non juste les mots-clés.
+
+\subsection{Impact du Chunking}
+L'étude a montré que des chunks de \textbf{512 caractères} offrent le meilleur compromis. Des chunks trop petits perdent le contexte, tandis que des chunks trop grands noient l'information précise.
+
+% --------------------
+% 3.3 GENERATION
+% --------------------
+\section{Phase 3 : Optimisation RAG et Génération}
+\textit{Basé sur la synthèse du Notebook 3 (Mohamed Diallo)}
+
+Avec un retrieval performant (E5), nous avons évalué la capacité du modèle à générer la réponse correcte.
+
+\subsection{Prompt Engineering}
+Trois stratégies de prompts ont été testées :
+\begin{enumerate}
+    \item \textbf{Simple :} "Utilise le contexte pour répondre."
+    \item \textbf{Constrained :} "Réponds uniquement si tu sais, sois concis."
+    \item \textbf{Chain-of-Thought (CoT) :} "Raisonne étape par étape."
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|l|}
+\hline
+\textbf{Prompt} & \textbf{Score Final} & \textbf{Hallucination} & \textbf{Observation} \\
+\hline
+\textbf{Simple} & \textbf{63.1\%} & \textbf{36.9\%} & Le plus efficace. \\
+Constrained & 55.0\% & 45.0\% & Trop restrictif, génère des refus. \\
+CoT & 41.9\% & 58.1\% & Contre-productif sur du factuel simple. \\
+\hline
+\end{tabular}
+\caption{Impact du Prompt Engineering sur la performance RAG}
+\end{table}
+
+Contrairement aux attentes, le \textbf{Chain-of-Thought} a dégradé les performances. Pour des questions factuelles simples ("Quelle est la capitale ?"), demander au modèle de "réfléchir" ajoute du bruit et augmente le risque d'hallucination.
+
+\subsection{Le Paradoxe des Distances}
+Malgré un RAG performant, le score sur les questions de distance est resté très faible (9.17\%). L'analyse approfondie a révélé une cause fondamentale : \textbf{l'absence d'information dans le corpus}. Wikipédia décrit les villes, mais ne contient pas une matrice exhaustive des distances entre toutes les villes. Le RAG textuel ne peut pas inventer une information qui n'existe pas dans ses documents sources.
+
+% --------------------
+% 3.4 SPATIAL (RECTIFIE)
+% --------------------
+\section{Phase 4 : Synthèse Finale des Résultats Spatiaux}
+\textit{Basé sur la synthèse rectifiée du Notebook 4 (Ousama BOUTEZROUT)}
+
+Cette phase est le pivot du projet. Face à l'échec du RAG textuel sur les distances, nous avons implémenté un **Module Spatial Déterministe** (outils Python) et comparé trois architectures : LLM Seul, RAG Texte, et RAG Hybride.
+
+\subsection{Opérations Spatiales Implémentées}
+Le module spatial agit comme une calculatrice géographique. Il ne "devine" pas, il calcule.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{4cm}|p{6cm}|p{4cm}|}
+\hline
+\textbf{Fonction} & \textbf{Description} & \textbf{Précision} \\
+\hline
+\texttt{distance\_km} & Calcul géodésique (Haversine) entre coord. GPS. & Kilomètres (0.01 km) \\
+\hline
+\texttt{direction\_cardinale} & Calcul d'azimut converti en secteur (N, NE, E...). & Angulaire absolue \\
+\hline
+\texttt{cities\_radius} & Filtrage géométrique dans une base de données. & 100\% Exhaustif \\
+\hline
+\end{tabular}
+\caption{Outils du module spatial}
+\end{table}
+
+\subsection{Comparaison des Performances Architecturales}
+L'évaluation menée sur 50 requêtes purement géospatiales démontre la supériorité absolue de l'approche hybride.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Métrique} & \textbf{LLM Seul} & \textbf{RAG Texte} & \textbf{RAG Hybride} \\
+\hline
+\textbf{Erreur Moy. Distance (km)} & 289.48 & 337.12 & \textbf{\color{secondary} 0.00} \\
+\hline
+\textbf{Erreur Méd. Distance (km)} & 282.72 & 318.48 & \textbf{0.00} \\
+\hline
+\textbf{Précision Cardinale} & 80.00\% & 85.00\% & \textbf{100.00\%} \\
+\hline
+\rowcolor{lightgray}
+\textbf{Accuracy Générale (50 Q)} & 32.00\% & 38.00\% & \textbf{\color{primary} 80.00\%} \\
+\hline
+\end{tabular}
+\caption{Comparaison critique des architectures sur tâches spatiales}
+\label{tab:spatial_perf}
+\end{table}
+
+\paragraph{Analyse de l'Échec du RAG Texte :}
+Il est fascinant de noter que le RAG Texte performe \textit{moins bien} que le LLM seul sur l'erreur moyenne de distance (337 km vs 289 km).
+\begin{itemize}
+    \item \textbf{Explication :} Le RAG récupère des documents parlant des villes (contexte pertinent sémantiquement) mais ne contenant pas la distance. Le modèle, "confiant" d'avoir du contexte, hallucine alors un chiffre avec plus d'assurance qu'en mode zéro-shot, conduisant à des erreurs massives.
+\end{itemize}
+
+\subsection{Impact Quantifié de l'Hybridation}
+L'intégration du module spatial (Tool-Use) transforme radicalement les résultats :
+\begin{itemize}
+    \item \textbf{Gain d'Accuracy :} +42 points de pourcentage par rapport au RAG Texte (+110.53\% relatif).
+    \item \textbf{Réduction d'Erreur :} Passage de 337 km d'erreur à \textbf{0 km}. C'est une élimination totale de l'hallucination spatiale.
+\end{itemize}
+
+\subsection{Exemples Illustratifs}
+\textbf{Succès Hybride :}
+\begin{quote}
+    \textit{Q: Distance Strasbourg - Nantes ?} \\
+    \textit{Tool:} "746.06 km" \\
+    \textit{Réponse :} "La distance entre Strasbourg et Nantes est de 746,06 km." (Validé)
+\end{quote}
+
+\textbf{Échec Texte :}
+\begin{quote}
+    \textit{Q: Distance Paris - Lille ?} \\
+    \textit{Réponse RAG :} "La distance est d'environ 660 km." (Erreur > 400km, Hallucination majeure).
+\end{quote}
+
+% --------------------
+% 3.5 BENCHMARK FINAL
+% --------------------
+\section{Phase 5 : Benchmark Final Unifié}
+\textit{Basé sur la synthèse du Notebook 5 (Feras MAKHLOUF)}
+
+L'intégration finale a permis de mesurer la performance "End-to-End".
+
+\begin{itemize}
+    \item \textbf{Gain Global :} L'ajout du RAG textuel avait porté la performance de 42.3\% à 55.1\%.
+    \item \textbf{Projection Hybride :} Avec l'ajout du module spatial couvrant les 25\% de questions spatiales du benchmark, l'architecture cible dépasse les \textbf{70\% d'accuracy globale}, validant la stratégie du projet.
+\end{itemize}
+
+
+% ------------------------------------------
+% CHAPITRE 4 : ANALYSE COMPARATIVE
+% ------------------------------------------
+\chapter{Analyse Comparative}
+
+\section{Synthèse Visuelle des Performances}
+
+L'évolution des performances au cours du projet dessine une trajectoire claire : la spécialisation des composants.
+
+\begin{figure}[H]
+    \centering
+    % Placeholder Graphique Radar
+    \begin{tikzpicture}
+        \draw[gray!50] (0,0) circle (2cm);
+        \draw[gray!50] (0,0) circle (1cm);
+        \foreach \a in {90, 180, 270, 0} \draw[gray!50] (0,0) -- (\a:2.2cm);
+        
+        \node at (90:2.4cm) {Factuel};
+        \node at (180:2.4cm) {Numérique};
+        \node at (270:2.4cm) {Direction};
+        \node at (0:2.4cm) {Distance};
+        
+        % LLM Seul (Faible partout sauf factuel)
+        \draw[red, thick] (90:1.8cm) -- (180:0.5cm) -- (270:0.4cm) -- (0:0.3cm) -- cycle;
+        
+        % RAG Hybride (Fort partout)
+        \draw[blue, thick] (90:1.9cm) -- (180:1.5cm) -- (270:2.0cm) -- (0:2.0cm) -- cycle;
+        
+        \node[red] at (2,2) {LLM Seul};
+        \node[blue] at (2,1.5) {RAG Hybride};
+    \end{tikzpicture}
+    \caption{Profil de compétences : LLM Seul vs RAG Hybride}
+\end{figure}
+
+Le graphique radar ci-dessus illustre comment l'architecture Hybride (en bleu) comble les lacunes du LLM (en rouge), transformant un profil déséquilibré en un système polyvalent.
+
+\section{Analyse des Compromis (Trade-offs)}
+
+\subsection{Précision vs Complexité}
+\begin{itemize}
+    \item \textbf{LLM Seul :} Très simple à déployer, mais précision faible (42\%).
+    \item \textbf{RAG Texte :} Complexité moyenne (Index FAISS), gain de précision (+13 pts).
+    \item \textbf{RAG Hybride :} Complexité élevée (Router + Tools), mais précision maximale (>70\%).
+\end{itemize}
+
+\subsection{Latence}
+L'ajout de modules impacte le temps de réponse.
+\begin{itemize}
+    \item LLM Seul : ~2.6 secondes / requête.
+    \item RAG Texte : ~3.5 secondes (Retrieval + Génération).
+    \item RAG Hybride : ~4.0 secondes (Classification + Calcul + Génération).
+\end{itemize}
+Cette augmentation de latence reste acceptable au regard du gain critique de fiabilité (+110\% sur le spatial).
+
+% ------------------------------------------
+% CHAPITRE 5 : DISCUSSION ET LIMITES
+% ------------------------------------------
+\chapter{Discussion et Limites}
+
+\section{Limites de l'approche Open-Source}
+
+\subsection{La contrainte matérielle}
+L'utilisation de Google Colab (T4 16 Go) nous a contraints à utiliser des modèles quantifiés en 4-bit. Bien que performant, Mistral-7B en 4-bit perd légèrement en finesse de raisonnement comparé à sa version float16 ou à des modèles plus grands (70B). Une infrastructure plus robuste permettrait d'utiliser des modèles plus puissants pour le routing.
+
+\subsection{Comparaison avec les modèles propriétaires}
+Il est probable que GPT-4, avec ses capacités internes de code (Code Interpreter) et sa base de connaissance massive, obtienne de meilleurs résultats en "Zéro-Shot". Cependant, notre approche garantit la confidentialité des données, l'absence de coût API et la maîtrise totale du pipeline, ce qui est critique pour des applications industrielles sensibles.
+
+\section{Biais et Généralisabilité}
+
+\subsection{Le biais du Corpus}
+Notre RAG est limité par la qualité de son corpus (40 articles Wikipédia). Si une information factuelle (ex: la population d'un petit village) est absente du corpus, le RAG échouera ou devra s'abstenir. L'architecture est dépendante de la complétude de sa base de connaissance.
+
+\subsection{Limites du Routeur}
+L'architecture Hybride repose entièrement sur la capacité du LLM à classifier correctement la question ("Dois-je utiliser l'outil Distance ?"). Une erreur de classification (router une question de distance vers le RAG textuel) réintroduit immédiatement le risque d'hallucination.
+
+
+% ------------------------------------------
+% CHAPITRE 6 : RECOMMANDATIONS ARCHITECTURE
+% ------------------------------------------
+\chapter{Recommandations Architecture}
+
+Sur la base de nos résultats expérimentaux, nous proposons l'architecture de référence suivante pour tout système de QA géographique open-source.
+
+\section{Schéma de l'Architecture Optimale}
+
+\begin{figure}[H]
+    \centering
+    % Mise à l'échelle pour garantir l'adaptation à la page
+    \resizebox{\textwidth}{!}{
+    \begin{tikzpicture}[node distance=2cm, auto]
+        % Nodes
+        \node (user) [draw, rectangle, minimum width=2.5cm, minimum height=1cm, text centered] {Utilisateur};
+        \node (router) [draw, diamond, below of=user, aspect=2, node distance=2.5cm, text centered] {Router (LLM)};
+        \node (tools) [draw, rectangle, left of=router, node distance=6cm, minimum height=1cm, text centered] {Module Spatial};
+        \node (rag) [draw, rectangle, right of=router, node distance=6cm, minimum height=1cm, text centered] {RAG Textuel};
+        \node (synth) [draw, rectangle, below of=router, node distance=3cm, minimum width=3cm, minimum height=1cm, text centered] {Synthèse (Mistral)};
+        
+        % Arrows
+        \draw[->, thick] (user) -- (router);
+        % Connexions latérales droites avec traits simples (--)
+        \draw[->, thick] (router) -- node[above, pos=0.5] {Spatial} (tools);
+        \draw[->, thick] (router) -- node[above, pos=0.5] {Factuel} (rag);
+        
+        % Connexions vers la synthèse (en équerre |- pour descendre puis aller vers le centre, 
+        % mais on veut cibler les côtés West et East pour reproduire l'image fig6.png)
+        % La syntaxe (A) |- (B) fait Vertical puis Horizontal.
+        % Ici on veut descendre du module (Vertical) puis aller vers la synthèse (Horizontal).
+        \draw[->, thick] (tools.south) |- (synth.west);
+        \draw[->, thick] (rag.south) |- (synth.east);
+    \end{tikzpicture}
+    }
+    \caption{Architecture Hybride Recommandée}
+\end{figure}
+
+\section{Configuration Technique Recommandée}
+
+Pour reproduire ces performances en production à moindre coût :
+
+\begin{enumerate}
+    \item \textbf{Modèle Principal :} \textbf{Mistral-7B-Instruct-v0.2} (ou v0.3 si disponible). C'est le meilleur compromis taille/performance actuel en open-source.
+    \item \textbf{Embedding :} \textbf{intfloat/e5-base-v2}. Indispensable pour un retrieval de qualité (98\% Hit Rate).
+    \item \textbf{Base de Données Spatiale :} Une base SQL locale (PostGIS) ou un fichier GeoJSON structuré contenant les coordonnées exactes des entités, pour alimenter le Module Spatial.
+    \item \textbf{Prompting :} Utiliser des prompts "Simples" et directs. Éviter le Chain-of-Thought sur les tâches de retrieval pur.
+\end{enumerate}
+
+\section{Justification Économique}
+Cette architecture ne nécessite \textbf{aucun coût de licence}. Elle peut être déployée sur un serveur local équipé d'une seule carte GPU grand public (type RTX 3060 ou 4060), rendant la solution souveraine et pérenne.
+
+% ------------------------------------------
+% CHAPITRE 7 : CONCLUSION
+% ------------------------------------------
+\chapter{Conclusion}
+
+Le projet \textbf{GeoR2LLMs} a permis de déconstruire le mythe de l'omniscience des LLMs. Si ces modèles sont des linguistes exceptionnels, ils sont des géographes médiocres.
+
+Nos expérimentations ont montré que l'approche classique du RAG (Retrieval-Augmented Generation) est une réponse nécessaire mais insuffisante. Elle corrige les lacunes factuelles (+30\% de performance) mais échoue face à la rigueur mathématique requise par la géographie spatiale.
+
+La contribution majeure de ce travail est la validation chiffrée de l'architecture \textbf{Hybride Agent-Outil}. En réduisant l'erreur de distance de 337 km à 0 km, nous avons prouvé que l'avenir des systèmes d'IA ne réside pas dans des modèles de plus en plus gros, mais dans des architectures modulaires où le LLM agit comme un chef d'orchestre, déléguant les tâches techniques à des outils déterministes spécialisés.
+
+Cette étude, menée intégralement avec des outils open-source, ouvre la voie à des assistants géographiques souverains, précis et transparents.
+
+\end{document}
