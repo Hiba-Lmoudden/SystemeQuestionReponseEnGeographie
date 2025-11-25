@@ -1,0 +1,204 @@
+\documentclass[a4paper,11pt]{article}
+
+% Packages essentiels pour le français et la mise en page
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx} % Pour les images
+\usepackage{booktabs} % Pour les beaux tableaux
+\usepackage{float}    % Pour le placement des figures
+\usepackage{hyperref} % Pour les liens
+\usepackage{xcolor}   % Pour les couleurs
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{titlesec}
+\geometry{margin=2.5cm}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{multirow}
+
+
+% Configuration des liens
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+}
+
+% Configuration des sections
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+
+% Configuration des en-têtes et pieds de page (pour les pages normales)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Université Toulouse III - Paul Sabatier}
+\fancyhead[R]{\small Master 2 Intelligence Artificielle}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Style pour la page de garde (sans en-tête)
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+
+
+\date{\today}
+
+\begin{document}
+\begin{titlepage}
+    \centering
+    
+    % Logo
+    \includegraphics[width=6cm]{Ressources/logo-UT-site.png}\\[1.5cm]
+    
+    % Titre
+    {\huge\bfseries {Rapport de Synthèse - Phase 1}\\Évaluation des LLMs sur des Tâches de Géographie\par}
+    \vspace{0.5cm}
+    {\Large Rapport de synthèse\par}
+    \vspace{0.3cm}
+    {\large  Chef d'Œuvre\par}
+    \vspace{0.5cm}
+    {\normalsize Projet GeoR2LLMs\par}
+    \vspace{2cm}
+    
+    % Auteurs
+    \begin{minipage}{0.8\textwidth}
+        \centering
+        \textbf{Réalisé par :}\\[0.3cm]
+        Hiba L'MOUDDEN \\
+    \end{minipage}\\[2cm]
+    
+    \vfill
+    
+    % Informations en bas
+    {\large Master 2 Intelligence Artificielle\\
+    Université Toulouse III - Paul Sabatier\\[0.5cm]
+    \today\par}
+    
+\end{titlepage}
+
+\newpage
+
+\begin{abstract}
+Ce rapport présente les résultats de la première phase du projet Les questions réponses en géographie, visant à évaluer les capacités intrinsèques de trois modèles de langage open-source (Mistral-7B, Gemma-7B, Llama-2-7B) sur des questions géographiques. L'analyse porte sur un benchmark de 100 questions réparties en quatre catégories. Les résultats démontrent une compétence acceptable sur les faits simples, mais un échec quasi-systématique sur le raisonnement spatial (distances, directions), justifiant le développement futur d'une architecture hybride RAG.
+\end{abstract}
+
+\tableofcontents
+
+\newpage
+
+\section{Méthodologie d'Évaluation}
+
+\subsection{Le Benchmark}
+Nous avons constitué un dataset équilibré de **100 questions** (\textit{benchmark\_100q.json}), divisé en quatre catégories distinctes pour isoler les compétences :
+\begin{itemize}
+    \item \textbf{Factuelle Simple (25)} : Capitales, lieux célèbres (ex: "Where is the Colosseum?").
+    \item \textbf{Factuelle Numérique (25)} : Données chiffrées précises (ex: "Population of Lyon").
+    \item \textbf{Spatiale Distance (25)} : Estimation de distances (ex: "Distance Paris-Marseille").
+    \item \textbf{Spatiale Direction (25)} : Relations cardinales (ex: "Direction of Bordeaux relative to Toulouse").
+\end{itemize}
+
+\subsection{Configuration Technique}
+Les modèles ont été exécutés sur un environnement Google Colab (GPU T4) en utilisant une **quantification 4-bit** (QLoRA) pour optimiser l'usage mémoire.
+\begin{itemize}
+    \item \textbf{Modèles testés :} Mistral-7B-Instruct-v0.2, Gemma-7B-it, Llama-2-7B-Chat.
+    \item \textbf{Métriques :} Nous avons développé un module \texttt{metrics.py} intégrant une tolérance de 10\% pour les réponses numériques et une détection de mots-clés pour les directions.
+\end{itemize}
+
+\section{Analyse des Résultats}
+
+\subsection{Performance Globale}
+Le tableau ci-dessous synthétise les performances moyennes obtenues. \textbf{Mistral-7B} se distingue comme le modèle le plus performant globalement (Score de succès : 0.65), suivi de près par Llama-2 (0.61). Gemma-7B est en retrait (0.52), notamment à cause d'un taux d'hallucination plus élevé (0.48).
+
+\begin{table}[h!]
+    \centering
+    \caption{Résumé des Performances par Modèle (Source: summary\_models.csv)}
+    \begin{tabular}{lcccccc}
+        \toprule
+        \textbf{Modèle} & \textbf{Global Success} & \textbf{Exact Match} & \textbf{Num. Acc} & \textbf{Dir. Acc} & \textbf{Hallucination} & \textbf{Latency (s)} \\
+        \midrule
+        Mistral-7B & \textbf{0.65} & \textbf{0.43} & \textbf{0.27} & 0.16 & \textbf{0.35} & 3.95 \\
+        Llama-2-7B & 0.61 & 0.42 & 0.23 & 0.15 & 0.39 & 2.78 \\
+        Gemma-7B   & 0.52 & 0.42 & 0.12 & \textbf{0.17} & 0.48 & \textbf{2.62} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Visualisations Clés}
+
+L'analyse visuelle confirme la dichotomie entre connaissances factuelles et raisonnement spatial.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../graph/fig2_heatmap.png}
+        \caption{Heatmap : Performance par Catégorie}
+        \label{fig:heatmap}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../graph/fig3_radar.png}
+        \caption{Radar : Profil de Compétences}
+        \label{fig:radar}
+    \end{subfigure}
+    \caption{Visualisation des résultats. La Heatmap (a) montre clairement une zone verte (réussite) sur les faits simples et une zone rouge (échec) sur les tâches spatiales pour tous les modèles.}
+\end{figure}
+
+\section{Analyse des Échecs et Questions Difficiles}
+
+L'analyse détaillée révèle que **18 questions sur 100** n'ont été résolues par \textbf{aucun} des trois modèles (taux de succès cumulé = 0). Ces "Questions Difficiles" mettent en lumière les limites intrinsèques des LLMs.
+
+\subsection{Typologie des Échecs}
+Les échecs se concentrent exclusivement sur trois types de tâches :
+\begin{enumerate}
+    \item \textbf{Les Relations Spatiales (Direction) :} C'est la catégorie la plus critique.
+    \begin{itemize}
+        \item \textit{Exemple :} "What is the direction of Bordeaux relative to Toulouse?"
+        \item \textit{Analyse :} Les modèles échouent à conceptualiser la carte. Ils répondent souvent au hasard ou inversent la relation (donnent la direction de Toulouse vers Bordeaux).
+    \end{itemize}
+    
+    \item \textbf{Les Distances Précises :}
+    \begin{itemize}
+        \item \textit{Exemple :} "What is the distance between Nantes and Rennes?"
+        \item \textit{Analyse :} Les modèles hallucinent des chiffres. Même avec une tolérance de 10\%, les réponses sont souvent hors limites (ex: 300km au lieu de 100km). Ils manquent de "sens physique".
+    \end{itemize}
+    
+    \item \textbf{Les Faits Numériques Complexes :}
+    \begin{itemize}
+        \item \textit{Exemple :} "How many administrative departments are there in Metropolitan France?"
+        \item \textit{Analyse :} Contrairement à la capitale (Paris), ce type de donnée changeante ou spécifique n'est pas ancré "par cœur" dans les poids du modèle.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Exemples Marquants d'Hallucinations}
+Les modèles tendent à être très confiants même lorsqu'ils se trompent.
+\begin{itemize}
+    \item Sur la question \textit{"What is the maximum depth of Lake Geneva?"}, les modèles inventent des profondeurs variables, prouvant l'absence d'accès à une base de vérité.
+    \item Sur \textit{"How many countries border Metropolitan France?"}, les modèles listent souvent des pays incorrects ou oublient les micro-états (Monaco, Andorre), faussant le compte final.
+\end{itemize}
+
+\section{Conclusion et Perspectives}
+
+Cette première phase d'évaluation confirme les hypothèses posées dans notre rapport bibliographique. 
+
+\textbf{Observation Principale :} Les LLMs "Vanilla" (seuls) sont excellents pour la culture générale (Exact Match $> 40\%$) mais \textbf{incompétents pour la géographie technique} (Numerical Accuracy $< 30\%$, Directional Accuracy $< 20\%$). Ils ne possèdent pas de module de calcul géométrique interne.
+
+\textbf{Recommandation pour la suite :} Ces résultats justifient impérativement la mise en place des modules suivants dans notre roadmap :
+\begin{enumerate}
+    \item \textbf{RAG (Retrieval-Augmented Generation) :} Pour fournir les données factuelles précises (profondeur des lacs, nombre de départements) que le modèle ne connaît pas par cœur.
+    \item \textbf{Module Spatial Déterministe :} Pour calculer les distances et directions par formule mathématique (Haversine, Azimut) plutôt que de laisser le LLM les deviner.
+\end{enumerate}
+
+\end{document}
