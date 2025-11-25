@@ -1118,19 +1118,19 @@ Pour éviter ce type de problème dans les futurs projets RAG :
 
 ```bash
 # PyTorch avec support CUDA 12.1
-pip install torch==2.5.1 torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+%pip install torch==2.5.1 torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
 
 # Transformers et quantification
-pip install transformers==4.46.0 accelerate==1.1.0 bitsandbytes==0.44.1 peft==0.13.2
+%pip install transformers==4.46.0 accelerate==1.1.0 bitsandbytes==0.44.1 peft==0.13.2
 
 # Embeddings et RAG
-pip install sentence-transformers==3.2.1 langchain-huggingface langchain-community
+%pip install sentence-transformers==3.2.1 langchain-huggingface langchain-community
 
 # Vectorstore et évaluation
-pip install faiss-cpu ragas datasets
+%pip install faiss-cpu ragas datasets
 
 # Visualisation
-pip install matplotlib seaborn pandas
+%pip install matplotlib seaborn pandas
 ```
 
 ### Exécution sur Google Colab (recommandé)
@@ -1178,7 +1178,7 @@ source venv/bin/activate  # Linux/Mac
 venv\Scripts\activate  # Windows
 
 # Installer les dépendances
-pip install -r requirements.txt
+%pip install -r requirements.txt
 
 # Lancer Jupyter
 jupyter notebook Notebook_3_Optimized.ipynb
@@ -1327,7 +1327,9 @@ Partie RAG/
 ## Contact
 
 **Projet** : GoR2LLMs (Génération Optimisée de Réponses avec RAG pour LLMs)
+
 **Auteur** : Mohamed Diallo
+
 **Date** : Novembre 2024
 
 ---
