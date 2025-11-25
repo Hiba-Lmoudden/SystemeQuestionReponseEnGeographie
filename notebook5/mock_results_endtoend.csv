@@ -1,0 +1,151 @@
+config,question_id,question,prediction,ground_truth,category,exact_match,f1,faithfulness,hallucination,distance_error,cardinal_acc,latency
+Mistral-seul,q_001,Quelle est la capitale de la France ?,Je ne sais pas,Paris,factuelle_simple,0.0,0.59,0.76,0.32,0,0.0,1.81
+Mistral-seul,q_002,Dans quelle région se trouve Lyon ?,Auvergne-Rhône-Alpes,Auvergne-Rhône-Alpes,factuelle_simple,1.0,0.92,0.98,0.0,0,0.0,1.95
+Mistral-seul,q_003,Quel fleuve traverse Paris ?,La Seine,La Seine,factuelle_simple,1.0,1.0,0.9,0.0,0,0.0,2.47
+Mistral-seul,q_004,Quelle est la préfecture du Rhône ?,Réponse incorrecte,Lyon,factuelle_simple,0.0,0.27,0.74,0.26,0,0.0,2.5
+Mistral-seul,q_025,Dans quelle région se trouve Marseille ?,Réponse incorrecte,Provence-Alpes-Côte d'Azur,factuelle_simple,0.0,0.54,0.76,0.32,0,0.0,1.95
+Mistral-seul,q_026,Quelle est la population de Paris ?,"2,2 millions","2,2 millions",factuelle_numerique,1.0,0.94,1.0,0.0,0,0.0,1.78
+Mistral-seul,q_027,Quelle est l'altitude du Mont Blanc ?,4809 mètres,4809 mètres,factuelle_numerique,1.0,0.93,0.91,0.0,0,0.0,1.98
+Mistral-seul,q_028,Combien d'arrondissements à Paris ?,20,20,factuelle_numerique,1.0,0.91,0.96,0.0,0,0.0,2.37
+Mistral-seul,q_029,Quelle est la population de Lyon ?,520000,520000,factuelle_numerique,1.0,0.96,0.98,0.0,0,0.0,2.15
+Mistral-seul,q_050,Quelle est la superficie de Paris en km² ?,Réponse incorrecte,105,factuelle_numerique,0.0,0.26,0.48,0.19,0,0.0,2.36
+Mistral-seul,q_051,Quelle est la distance entre Paris et Lyon ?,392 km,392 km,spatiale_distance,1.0,1.0,0.94,0.0,0,1.0,2.46
+Mistral-seul,q_052,Quelle est la distance entre Marseille et Nice ?,163 km,163 km,spatiale_distance,1.0,0.87,0.94,0.0,0,1.0,2.59
+Mistral-seul,q_053,Quelle est la distance entre Paris et Marseille ?,661 km,661 km,spatiale_distance,1.0,0.87,0.94,0.0,0,1.0,2.33
+Mistral-seul,q_074,Quelle est la distance entre Lyon et Marseille ?,Réponse incorrecte,278 km,spatiale_distance,0.0,0.33,0.49,0.26,176,0.0,2.04
+Mistral-seul,q_075,Quelle est la distance entre Toulouse et Bordeaux ?,212 km,212 km,spatiale_distance,1.0,0.88,0.92,0.0,0,1.0,1.81
+Mistral-seul,q_076,Lyon est au nord ou au sud de Marseille ?,nord,nord,spatiale_direction,1.0,0.94,0.98,0.0,0,1.0,1.87
+Mistral-seul,q_077,Dans quelle direction est Bordeaux depuis Paris ?,sud-ouest,sud-ouest,spatiale_direction,1.0,0.88,0.91,0.0,0,1.0,2.22
+Mistral-seul,q_078,Strasbourg est à l'est ou à l'ouest de Paris ?,Je ne sais pas,est,spatiale_direction,0.0,0.26,0.48,0.36,140,0.0,2.51
+Mistral-seul,q_099,Lille est au nord ou au sud de Paris ?,Je ne sais pas,nord,spatiale_direction,0.0,0.54,0.79,0.18,84,0.5,2.05
+Mistral-seul,q_100,Nice est à l'est ou à l'ouest de Marseille ?,est,est,spatiale_direction,1.0,0.88,1.0,0.0,0,1.0,1.79
+Mistral-seul,q_101,Quels sont les monuments importants de Paris ?,"Tour Eiffel, Louvre, Arc de Triomphe","Tour Eiffel, Louvre, Arc de Triomphe",retrieval_factuel,1.0,1.0,0.91,0.0,0,0.0,2.58
+Mistral-seul,q_102,Quels fleuves traversent la France ?,Réponse incorrecte,"Seine, Loire, Rhône, Garonne",retrieval_factuel,0.0,0.34,0.51,0.2,0,0.0,1.63
+Mistral-seul,q_125,Quelles sont les spécialités culinaires de Lyon ?,"Quenelles, rosette, cervelle de canut","Quenelles, rosette, cervelle de canut",retrieval_factuel,1.0,0.96,0.98,0.0,0,0.0,1.7
+Mistral-seul,q_149,Quels sont les quartiers de Marseille ?,"Vieux-Port, Panier, Belle de Mai","Vieux-Port, Panier, Belle de Mai",retrieval_factuel,1.0,0.87,0.93,0.0,0,0.0,2.02
+Mistral-seul,q_150,Quelles villes sont traversées par la Loire ?,"Nantes, Tours, Orléans","Nantes, Tours, Orléans",retrieval_factuel,1.0,1.0,0.98,0.0,0,0.0,2.58
+Mistral-seul,q_151,Quelles villes se trouvent à moins de 100km de Paris ?,Réponse incorrecte,"Versailles, Saint-Germain-en-Laye, Fontainebleau",spatiale_proximity,0.0,0.48,0.52,0.27,92,0.5,1.74
+Mistral-seul,q_152,Quelle est la ville la plus proche de Marseille ?,Réponse incorrecte,Aix-en-Provence,spatiale_proximity,0.0,0.41,0.51,0.44,104,0.0,2.12
+Mistral-seul,q_175,Quelles villes sont au nord-est de Toulouse ?,"Albi, Castres","Albi, Castres",spatiale_direction,1.0,0.89,0.96,0.0,0,1.0,2.33
+Mistral-seul,q_199,Combien de villes se trouvent entre Lyon et Marseille ?,5,5,spatiale_proximity,1.0,0.9,0.96,0.0,0,1.0,2.03
+Mistral-seul,q_200,Quelle ville est au milieu entre Paris et Lyon ?,Dijon,Dijon,spatiale_proximity,1.0,0.86,0.95,0.0,0,1.0,1.73
+Gemma-seul,q_001,Quelle est la capitale de la France ?,Paris,Paris,factuelle_simple,1.0,0.86,0.92,0.0,0,0.0,2.26
+Gemma-seul,q_002,Dans quelle région se trouve Lyon ?,Réponse incorrecte,Auvergne-Rhône-Alpes,factuelle_simple,0.0,0.43,0.61,0.26,0,0.0,1.63
+Gemma-seul,q_003,Quel fleuve traverse Paris ?,La Seine,La Seine,factuelle_simple,1.0,0.99,0.95,0.0,0,0.0,1.67
+Gemma-seul,q_004,Quelle est la préfecture du Rhône ?,Réponse incorrecte,Lyon,factuelle_simple,0.0,0.47,0.6,0.41,0,0.0,2.12
+Gemma-seul,q_025,Dans quelle région se trouve Marseille ?,Provence-Alpes-Côte d'Azur,Provence-Alpes-Côte d'Azur,factuelle_simple,1.0,0.99,0.93,0.0,0,0.0,1.82
+Gemma-seul,q_026,Quelle est la population de Paris ?,Réponse incorrecte,"2,2 millions",factuelle_numerique,0.0,0.54,0.71,0.14,0,0.0,1.54
+Gemma-seul,q_027,Quelle est l'altitude du Mont Blanc ?,Je ne sais pas,4809 mètres,factuelle_numerique,0.0,0.6,0.74,0.26,0,0.0,1.43
+Gemma-seul,q_028,Combien d'arrondissements à Paris ?,Je ne sais pas,20,factuelle_numerique,0.0,0.31,0.44,0.12,0,0.0,1.39
+Gemma-seul,q_029,Quelle est la population de Lyon ?,520000,520000,factuelle_numerique,1.0,0.94,0.97,0.0,0,0.0,1.67
+Gemma-seul,q_050,Quelle est la superficie de Paris en km² ?,105,105,factuelle_numerique,1.0,0.97,0.92,0.0,0,0.0,1.45
+Gemma-seul,q_051,Quelle est la distance entre Paris et Lyon ?,392 km,392 km,spatiale_distance,1.0,0.98,0.96,0.0,0,1.0,2.05
+Gemma-seul,q_052,Quelle est la distance entre Marseille et Nice ?,163 km,163 km,spatiale_distance,1.0,0.86,0.91,0.0,0,1.0,2.12
+Gemma-seul,q_053,Quelle est la distance entre Paris et Marseille ?,Réponse incorrecte,661 km,spatiale_distance,0.0,0.33,0.47,0.22,187,0.0,1.52
+Gemma-seul,q_074,Quelle est la distance entre Lyon et Marseille ?,278 km,278 km,spatiale_distance,1.0,0.9,0.91,0.0,0,1.0,2.03
+Gemma-seul,q_075,Quelle est la distance entre Toulouse et Bordeaux ?,212 km,212 km,spatiale_distance,1.0,0.86,0.96,0.0,0,1.0,1.67
+Gemma-seul,q_076,Lyon est au nord ou au sud de Marseille ?,Je ne sais pas,nord,spatiale_direction,0.0,0.48,0.78,0.34,15,0.0,1.65
+Gemma-seul,q_077,Dans quelle direction est Bordeaux depuis Paris ?,Je ne sais pas,sud-ouest,spatiale_direction,0.0,0.41,0.79,0.18,47,0.0,1.98
+Gemma-seul,q_078,Strasbourg est à l'est ou à l'ouest de Paris ?,est,est,spatiale_direction,1.0,0.9,0.91,0.0,0,1.0,1.88
+Gemma-seul,q_099,Lille est au nord ou au sud de Paris ?,nord,nord,spatiale_direction,1.0,0.98,0.97,0.0,0,1.0,2.13
+Gemma-seul,q_100,Nice est à l'est ou à l'ouest de Marseille ?,Je ne sais pas,est,spatiale_direction,0.0,0.22,0.71,0.12,196,0.0,1.95
+Gemma-seul,q_101,Quels sont les monuments importants de Paris ?,Je ne sais pas,"Tour Eiffel, Louvre, Arc de Triomphe",retrieval_factuel,0.0,0.56,0.55,0.23,0,0.0,1.34
+Gemma-seul,q_102,Quels fleuves traversent la France ?,"Seine, Loire, Rhône, Garonne","Seine, Loire, Rhône, Garonne",retrieval_factuel,1.0,0.97,0.92,0.0,0,0.0,1.48
+Gemma-seul,q_125,Quelles sont les spécialités culinaires de Lyon ?,Je ne sais pas,"Quenelles, rosette, cervelle de canut",retrieval_factuel,0.0,0.24,0.63,0.17,0,0.0,1.79
+Gemma-seul,q_149,Quels sont les quartiers de Marseille ?,Réponse incorrecte,"Vieux-Port, Panier, Belle de Mai",retrieval_factuel,0.0,0.47,0.66,0.32,0,0.0,1.43
+Gemma-seul,q_150,Quelles villes sont traversées par la Loire ?,Réponse incorrecte,"Nantes, Tours, Orléans",retrieval_factuel,0.0,0.47,0.72,0.38,0,0.0,2.07
+Gemma-seul,q_151,Quelles villes se trouvent à moins de 100km de Paris ?,Je ne sais pas,"Versailles, Saint-Germain-en-Laye, Fontainebleau",spatiale_proximity,0.0,0.54,0.61,0.37,36,0.5,1.49
+Gemma-seul,q_152,Quelle est la ville la plus proche de Marseille ?,Aix-en-Provence,Aix-en-Provence,spatiale_proximity,1.0,0.92,0.91,0.0,0,1.0,2.01
+Gemma-seul,q_175,Quelles villes sont au nord-est de Toulouse ?,"Albi, Castres","Albi, Castres",spatiale_direction,1.0,0.93,0.96,0.0,0,1.0,1.49
+Gemma-seul,q_199,Combien de villes se trouvent entre Lyon et Marseille ?,5,5,spatiale_proximity,1.0,0.91,0.92,0.0,0,1.0,1.7
+Gemma-seul,q_200,Quelle ville est au milieu entre Paris et Lyon ?,Dijon,Dijon,spatiale_proximity,1.0,0.89,0.99,0.0,0,1.0,2.04
+RAG-Naive,q_001,Quelle est la capitale de la France ?,Paris,Paris,factuelle_simple,1.0,0.91,0.95,0.0,0,0.0,3.07
+RAG-Naive,q_002,Dans quelle région se trouve Lyon ?,Je ne sais pas,Auvergne-Rhône-Alpes,factuelle_simple,0.0,0.22,0.7,0.29,0,0.0,3.54
+RAG-Naive,q_003,Quel fleuve traverse Paris ?,Réponse incorrecte,La Seine,factuelle_simple,0.0,0.36,0.63,0.22,0,0.0,3.93
+RAG-Naive,q_004,Quelle est la préfecture du Rhône ?,Lyon,Lyon,factuelle_simple,1.0,0.9,0.92,0.0,0,0.0,3.02
+RAG-Naive,q_025,Dans quelle région se trouve Marseille ?,Provence-Alpes-Côte d'Azur,Provence-Alpes-Côte d'Azur,factuelle_simple,1.0,0.9,0.96,0.0,0,0.0,3.27
+RAG-Naive,q_026,Quelle est la population de Paris ?,"2,2 millions","2,2 millions",factuelle_numerique,1.0,0.9,0.98,0.0,0,0.0,3.96
+RAG-Naive,q_027,Quelle est l'altitude du Mont Blanc ?,4809 mètres,4809 mètres,factuelle_numerique,1.0,0.95,0.95,0.0,0,0.0,3.76
+RAG-Naive,q_028,Combien d'arrondissements à Paris ?,20,20,factuelle_numerique,1.0,0.94,0.93,0.0,0,0.0,3.06
+RAG-Naive,q_029,Quelle est la population de Lyon ?,520000,520000,factuelle_numerique,1.0,0.9,0.9,0.0,0,0.0,3.1
+RAG-Naive,q_050,Quelle est la superficie de Paris en km² ?,105,105,factuelle_numerique,1.0,0.98,0.93,0.0,0,0.0,3.03
+RAG-Naive,q_051,Quelle est la distance entre Paris et Lyon ?,Réponse incorrecte,392 km,spatiale_distance,0.0,0.36,0.46,0.35,197,0.0,3.01
+RAG-Naive,q_052,Quelle est la distance entre Marseille et Nice ?,Je ne sais pas,163 km,spatiale_distance,0.0,0.24,0.61,0.49,71,0.0,3.39
+RAG-Naive,q_053,Quelle est la distance entre Paris et Marseille ?,661 km,661 km,spatiale_distance,1.0,0.91,0.99,0.0,0,1.0,3.99
+RAG-Naive,q_074,Quelle est la distance entre Lyon et Marseille ?,278 km,278 km,spatiale_distance,1.0,0.93,0.99,0.0,0,1.0,4.0
+RAG-Naive,q_075,Quelle est la distance entre Toulouse et Bordeaux ?,212 km,212 km,spatiale_distance,1.0,0.89,0.95,0.0,0,1.0,3.73
+RAG-Naive,q_076,Lyon est au nord ou au sud de Marseille ?,nord,nord,spatiale_direction,1.0,0.95,0.94,0.0,0,1.0,3.61
+RAG-Naive,q_077,Dans quelle direction est Bordeaux depuis Paris ?,sud-ouest,sud-ouest,spatiale_direction,1.0,0.88,0.9,0.0,0,1.0,3.73
+RAG-Naive,q_078,Strasbourg est à l'est ou à l'ouest de Paris ?,est,est,spatiale_direction,1.0,0.95,0.97,0.0,0,1.0,3.53
+RAG-Naive,q_099,Lille est au nord ou au sud de Paris ?,Je ne sais pas,nord,spatiale_direction,0.0,0.34,0.42,0.37,12,0.0,3.98
+RAG-Naive,q_100,Nice est à l'est ou à l'ouest de Marseille ?,est,est,spatiale_direction,1.0,0.92,0.93,0.0,0,1.0,3.8
+RAG-Naive,q_101,Quels sont les monuments importants de Paris ?,Je ne sais pas,"Tour Eiffel, Louvre, Arc de Triomphe",retrieval_factuel,0.0,0.37,0.64,0.22,0,0.0,3.68
+RAG-Naive,q_102,Quels fleuves traversent la France ?,"Seine, Loire, Rhône, Garonne","Seine, Loire, Rhône, Garonne",retrieval_factuel,1.0,0.93,0.91,0.0,0,0.0,3.69
+RAG-Naive,q_125,Quelles sont les spécialités culinaires de Lyon ?,"Quenelles, rosette, cervelle de canut","Quenelles, rosette, cervelle de canut",retrieval_factuel,1.0,0.96,0.95,0.0,0,0.0,3.74
+RAG-Naive,q_149,Quels sont les quartiers de Marseille ?,"Vieux-Port, Panier, Belle de Mai","Vieux-Port, Panier, Belle de Mai",retrieval_factuel,1.0,0.91,0.92,0.0,0,0.0,3.43
+RAG-Naive,q_150,Quelles villes sont traversées par la Loire ?,"Nantes, Tours, Orléans","Nantes, Tours, Orléans",retrieval_factuel,1.0,0.99,1.0,0.0,0,0.0,3.04
+RAG-Naive,q_151,Quelles villes se trouvent à moins de 100km de Paris ?,Je ne sais pas,"Versailles, Saint-Germain-en-Laye, Fontainebleau",spatiale_proximity,0.0,0.37,0.69,0.37,114,0.0,3.75
+RAG-Naive,q_152,Quelle est la ville la plus proche de Marseille ?,Aix-en-Provence,Aix-en-Provence,spatiale_proximity,1.0,0.96,0.94,0.0,0,1.0,3.64
+RAG-Naive,q_175,Quelles villes sont au nord-est de Toulouse ?,"Albi, Castres","Albi, Castres",spatiale_direction,1.0,0.86,0.95,0.0,0,1.0,3.44
+RAG-Naive,q_199,Combien de villes se trouvent entre Lyon et Marseille ?,Réponse incorrecte,5,spatiale_proximity,0.0,0.42,0.67,0.16,101,0.0,3.9
+RAG-Naive,q_200,Quelle ville est au milieu entre Paris et Lyon ?,Dijon,Dijon,spatiale_proximity,1.0,0.86,1.0,0.0,0,1.0,3.29
+RAG-Advanced,q_001,Quelle est la capitale de la France ?,Paris,Paris,factuelle_simple,1.0,0.86,0.94,0.0,0,0.0,4.47
+RAG-Advanced,q_002,Dans quelle région se trouve Lyon ?,Auvergne-Rhône-Alpes,Auvergne-Rhône-Alpes,factuelle_simple,1.0,0.98,0.97,0.0,0,0.0,4.04
+RAG-Advanced,q_003,Quel fleuve traverse Paris ?,La Seine,La Seine,factuelle_simple,1.0,0.88,0.97,0.0,0,0.0,4.0
+RAG-Advanced,q_004,Quelle est la préfecture du Rhône ?,Lyon,Lyon,factuelle_simple,1.0,0.86,0.96,0.0,0,0.0,4.25
+RAG-Advanced,q_025,Dans quelle région se trouve Marseille ?,Provence-Alpes-Côte d'Azur,Provence-Alpes-Côte d'Azur,factuelle_simple,1.0,0.95,0.91,0.0,0,0.0,4.01
+RAG-Advanced,q_026,Quelle est la population de Paris ?,"2,2 millions","2,2 millions",factuelle_numerique,1.0,0.88,0.93,0.0,0,0.0,4.23
+RAG-Advanced,q_027,Quelle est l'altitude du Mont Blanc ?,4809 mètres,4809 mètres,factuelle_numerique,1.0,0.87,0.95,0.0,0,0.0,3.91
+RAG-Advanced,q_028,Combien d'arrondissements à Paris ?,Je ne sais pas,20,factuelle_numerique,0.0,0.25,0.45,0.27,0,0.0,4.4
+RAG-Advanced,q_029,Quelle est la population de Lyon ?,520000,520000,factuelle_numerique,1.0,0.85,0.92,0.0,0,0.0,3.81
+RAG-Advanced,q_050,Quelle est la superficie de Paris en km² ?,Réponse incorrecte,105,factuelle_numerique,0.0,0.37,0.74,0.29,0,0.0,4.25
+RAG-Advanced,q_051,Quelle est la distance entre Paris et Lyon ?,Réponse incorrecte,392 km,spatiale_distance,0.0,0.33,0.52,0.43,147,0.0,4.15
+RAG-Advanced,q_052,Quelle est la distance entre Marseille et Nice ?,163 km,163 km,spatiale_distance,1.0,0.89,0.94,0.0,0,1.0,4.27
+RAG-Advanced,q_053,Quelle est la distance entre Paris et Marseille ?,661 km,661 km,spatiale_distance,1.0,0.87,0.92,0.0,0,1.0,4.29
+RAG-Advanced,q_074,Quelle est la distance entre Lyon et Marseille ?,278 km,278 km,spatiale_distance,1.0,0.92,0.95,0.0,0,1.0,4.01
+RAG-Advanced,q_075,Quelle est la distance entre Toulouse et Bordeaux ?,212 km,212 km,spatiale_distance,1.0,0.87,0.96,0.0,0,1.0,3.81
+RAG-Advanced,q_076,Lyon est au nord ou au sud de Marseille ?,Je ne sais pas,nord,spatiale_direction,0.0,0.4,0.6,0.44,147,0.5,4.51
+RAG-Advanced,q_077,Dans quelle direction est Bordeaux depuis Paris ?,sud-ouest,sud-ouest,spatiale_direction,1.0,0.98,0.97,0.0,0,1.0,3.93
+RAG-Advanced,q_078,Strasbourg est à l'est ou à l'ouest de Paris ?,est,est,spatiale_direction,1.0,0.94,0.94,0.0,0,1.0,4.27
+RAG-Advanced,q_099,Lille est au nord ou au sud de Paris ?,nord,nord,spatiale_direction,1.0,0.97,0.91,0.0,0,1.0,4.22
+RAG-Advanced,q_100,Nice est à l'est ou à l'ouest de Marseille ?,est,est,spatiale_direction,1.0,0.85,0.95,0.0,0,1.0,4.1
+RAG-Advanced,q_101,Quels sont les monuments importants de Paris ?,"Tour Eiffel, Louvre, Arc de Triomphe","Tour Eiffel, Louvre, Arc de Triomphe",retrieval_factuel,1.0,0.97,0.92,0.0,0,0.0,3.81
+RAG-Advanced,q_102,Quels fleuves traversent la France ?,"Seine, Loire, Rhône, Garonne","Seine, Loire, Rhône, Garonne",retrieval_factuel,1.0,0.94,1.0,0.0,0,0.0,4.6
+RAG-Advanced,q_125,Quelles sont les spécialités culinaires de Lyon ?,"Quenelles, rosette, cervelle de canut","Quenelles, rosette, cervelle de canut",retrieval_factuel,1.0,0.98,0.97,0.0,0,0.0,3.78
+RAG-Advanced,q_149,Quels sont les quartiers de Marseille ?,"Vieux-Port, Panier, Belle de Mai","Vieux-Port, Panier, Belle de Mai",retrieval_factuel,1.0,0.99,0.98,0.0,0,0.0,3.92
+RAG-Advanced,q_150,Quelles villes sont traversées par la Loire ?,"Nantes, Tours, Orléans","Nantes, Tours, Orléans",retrieval_factuel,1.0,0.9,0.93,0.0,0,0.0,3.78
+RAG-Advanced,q_151,Quelles villes se trouvent à moins de 100km de Paris ?,"Versailles, Saint-Germain-en-Laye, Fontainebleau","Versailles, Saint-Germain-en-Laye, Fontainebleau",spatiale_proximity,1.0,0.87,0.95,0.0,0,1.0,3.94
+RAG-Advanced,q_152,Quelle est la ville la plus proche de Marseille ?,Aix-en-Provence,Aix-en-Provence,spatiale_proximity,1.0,0.99,0.99,0.0,0,1.0,4.42
+RAG-Advanced,q_175,Quelles villes sont au nord-est de Toulouse ?,"Albi, Castres","Albi, Castres",spatiale_direction,1.0,0.92,1.0,0.0,0,1.0,4.22
+RAG-Advanced,q_199,Combien de villes se trouvent entre Lyon et Marseille ?,5,5,spatiale_proximity,1.0,1.0,0.97,0.0,0,1.0,4.04
+RAG-Advanced,q_200,Quelle ville est au milieu entre Paris et Lyon ?,Dijon,Dijon,spatiale_proximity,1.0,0.94,0.92,0.0,0,1.0,4.6
+RAG-Hybrid,q_001,Quelle est la capitale de la France ?,Paris,Paris,factuelle_simple,1.0,0.92,0.94,0.0,0,0.0,4.38
+RAG-Hybrid,q_002,Dans quelle région se trouve Lyon ?,Auvergne-Rhône-Alpes,Auvergne-Rhône-Alpes,factuelle_simple,1.0,0.86,0.98,0.0,0,0.0,4.84
+RAG-Hybrid,q_003,Quel fleuve traverse Paris ?,La Seine,La Seine,factuelle_simple,1.0,0.94,0.95,0.0,0,0.0,4.71
+RAG-Hybrid,q_004,Quelle est la préfecture du Rhône ?,Lyon,Lyon,factuelle_simple,1.0,0.91,0.93,0.0,0,0.0,5.16
+RAG-Hybrid,q_025,Dans quelle région se trouve Marseille ?,Provence-Alpes-Côte d'Azur,Provence-Alpes-Côte d'Azur,factuelle_simple,1.0,0.99,0.91,0.0,0,0.0,4.42
+RAG-Hybrid,q_026,Quelle est la population de Paris ?,"2,2 millions","2,2 millions",factuelle_numerique,1.0,0.88,0.97,0.0,0,0.0,4.72
+RAG-Hybrid,q_027,Quelle est l'altitude du Mont Blanc ?,4809 mètres,4809 mètres,factuelle_numerique,1.0,0.86,0.95,0.0,0,0.0,4.88
+RAG-Hybrid,q_028,Combien d'arrondissements à Paris ?,20,20,factuelle_numerique,1.0,0.93,0.99,0.0,0,0.0,4.54
+RAG-Hybrid,q_029,Quelle est la population de Lyon ?,520000,520000,factuelle_numerique,1.0,0.89,0.94,0.0,0,0.0,5.21
+RAG-Hybrid,q_050,Quelle est la superficie de Paris en km² ?,105,105,factuelle_numerique,1.0,0.99,0.99,0.0,0,0.0,4.76
+RAG-Hybrid,q_051,Quelle est la distance entre Paris et Lyon ?,392 km,392 km,spatiale_distance,1.0,0.96,0.93,0.0,0,1.0,4.6
+RAG-Hybrid,q_052,Quelle est la distance entre Marseille et Nice ?,163 km,163 km,spatiale_distance,1.0,0.96,0.94,0.0,0,1.0,4.65
+RAG-Hybrid,q_053,Quelle est la distance entre Paris et Marseille ?,661 km,661 km,spatiale_distance,1.0,0.97,0.94,0.0,0,1.0,5.1
+RAG-Hybrid,q_074,Quelle est la distance entre Lyon et Marseille ?,278 km,278 km,spatiale_distance,1.0,0.87,0.92,0.0,0,1.0,4.53
+RAG-Hybrid,q_075,Quelle est la distance entre Toulouse et Bordeaux ?,212 km,212 km,spatiale_distance,1.0,0.97,0.95,0.0,0,1.0,5.14
+RAG-Hybrid,q_076,Lyon est au nord ou au sud de Marseille ?,nord,nord,spatiale_direction,1.0,0.89,0.92,0.0,0,1.0,4.39
+RAG-Hybrid,q_077,Dans quelle direction est Bordeaux depuis Paris ?,sud-ouest,sud-ouest,spatiale_direction,1.0,0.87,0.94,0.0,0,1.0,4.31
+RAG-Hybrid,q_078,Strasbourg est à l'est ou à l'ouest de Paris ?,est,est,spatiale_direction,1.0,1.0,0.91,0.0,0,1.0,4.78
+RAG-Hybrid,q_099,Lille est au nord ou au sud de Paris ?,nord,nord,spatiale_direction,1.0,0.95,0.98,0.0,0,1.0,4.69
+RAG-Hybrid,q_100,Nice est à l'est ou à l'ouest de Marseille ?,est,est,spatiale_direction,1.0,0.87,0.93,0.0,0,1.0,4.46
+RAG-Hybrid,q_101,Quels sont les monuments importants de Paris ?,"Tour Eiffel, Louvre, Arc de Triomphe","Tour Eiffel, Louvre, Arc de Triomphe",retrieval_factuel,1.0,0.98,0.99,0.0,0,0.0,5.07
+RAG-Hybrid,q_102,Quels fleuves traversent la France ?,"Seine, Loire, Rhône, Garonne","Seine, Loire, Rhône, Garonne",retrieval_factuel,1.0,0.87,0.98,0.0,0,0.0,5.11
+RAG-Hybrid,q_125,Quelles sont les spécialités culinaires de Lyon ?,"Quenelles, rosette, cervelle de canut","Quenelles, rosette, cervelle de canut",retrieval_factuel,1.0,0.85,0.97,0.0,0,0.0,4.76
+RAG-Hybrid,q_149,Quels sont les quartiers de Marseille ?,"Vieux-Port, Panier, Belle de Mai","Vieux-Port, Panier, Belle de Mai",retrieval_factuel,1.0,0.87,0.96,0.0,0,0.0,4.6
+RAG-Hybrid,q_150,Quelles villes sont traversées par la Loire ?,"Nantes, Tours, Orléans","Nantes, Tours, Orléans",retrieval_factuel,1.0,0.98,0.97,0.0,0,0.0,4.51
+RAG-Hybrid,q_151,Quelles villes se trouvent à moins de 100km de Paris ?,"Versailles, Saint-Germain-en-Laye, Fontainebleau","Versailles, Saint-Germain-en-Laye, Fontainebleau",spatiale_proximity,1.0,0.92,0.98,0.0,0,1.0,5.05
+RAG-Hybrid,q_152,Quelle est la ville la plus proche de Marseille ?,Aix-en-Provence,Aix-en-Provence,spatiale_proximity,1.0,0.87,0.92,0.0,0,1.0,5.13
+RAG-Hybrid,q_175,Quelles villes sont au nord-est de Toulouse ?,"Albi, Castres","Albi, Castres",spatiale_direction,1.0,0.97,0.92,0.0,0,1.0,4.35
+RAG-Hybrid,q_199,Combien de villes se trouvent entre Lyon et Marseille ?,5,5,spatiale_proximity,1.0,1.0,0.94,0.0,0,1.0,4.79
+RAG-Hybrid,q_200,Quelle ville est au milieu entre Paris et Lyon ?,Dijon,Dijon,spatiale_proximity,1.0,0.86,0.91,0.0,0,1.0,4.98

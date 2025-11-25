@@ -1,0 +1,474 @@
+{
+  "questions": [
+    {
+      "id": "q_001",
+      "question": "Quelle est la capitale de la France ?",
+      "ground_truth": "Paris",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "easy",
+        "entities": [
+          "Paris",
+          "France"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_002",
+      "question": "Dans quelle region se trouve Lyon ?",
+      "ground_truth": "Auvergne-Rhone-Alpes",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "easy",
+        "entities": [
+          "Lyon"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_003",
+      "question": "Quel fleuve traverse Paris ?",
+      "ground_truth": "La Seine",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "easy",
+        "entities": [
+          "Paris",
+          "Seine"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_004",
+      "question": "Quelle est la prefecture du Rhone ?",
+      "ground_truth": "Lyon",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "easy",
+        "entities": [
+          "Lyon",
+          "Rhone"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_025",
+      "question": "Dans quelle region se trouve Marseille ?",
+      "ground_truth": "Provence-Alpes-Cote d'Azur",
+      "category": "factuelle_simple",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "easy",
+        "entities": [
+          "Marseille"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_026",
+      "question": "Quelle est la population de Paris ?",
+      "ground_truth": "2,2 millions",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "medium",
+        "entities": [
+          "Paris"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_027",
+      "question": "Quelle est l'altitude du Mont Blanc ?",
+      "ground_truth": "4809 metres",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "medium",
+        "entities": [
+          "Mont Blanc"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_028",
+      "question": "Combien d'arrondissements a Paris ?",
+      "ground_truth": "20",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "easy",
+        "entities": [
+          "Paris"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_029",
+      "question": "Quelle est la population de Lyon ?",
+      "ground_truth": "520000",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "medium",
+        "entities": [
+          "Lyon"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_050",
+      "question": "Quelle est la superficie de Paris en km2 ?",
+      "ground_truth": "105",
+      "category": "factuelle_numerique",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "medium",
+        "entities": [
+          "Paris"
+        ],
+        "requires_spatial": false
+      }
+    },
+    {
+      "id": "q_051",
+      "question": "Quelle est la distance entre Paris et Lyon ?",
+      "ground_truth": "392 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "hard",
+        "entities": [
+          "Paris",
+          "Lyon"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_052",
+      "question": "Quelle est la distance entre Marseille et Nice ?",
+      "ground_truth": "163 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "hard",
+        "entities": [
+          "Marseille",
+          "Nice"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_053",
+      "question": "Quelle est la distance entre Paris et Marseille ?",
+      "ground_truth": "661 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "hard",
+        "entities": [
+          "Paris",
+          "Marseille"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_074",
+      "question": "Quelle est la distance entre Lyon et Marseille ?",
+      "ground_truth": "278 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "hard",
+        "entities": [
+          "Lyon",
+          "Marseille"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_075",
+      "question": "Quelle est la distance entre Toulouse et Bordeaux ?",
+      "ground_truth": "212 km",
+      "category": "spatiale_distance",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "hard",
+        "entities": [
+          "Toulouse",
+          "Bordeaux"
+        ],
+        "requires_spatial": true,
+        "tolerance_percent": 10
+      }
+    },
+    {
+      "id": "q_076",
+      "question": "Lyon est au nord ou au sud de Marseille ?",
+      "ground_truth": "nord",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "hard",
+        "entities": [
+          "Lyon",
+          "Marseille"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_077",
+      "question": "Dans quelle direction est Bordeaux depuis Paris ?",
+      "ground_truth": "sud-ouest",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "hard",
+        "entities": [
+          "Bordeaux",
+          "Paris"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_078",
+      "question": "Strasbourg est a l'est ou a l'ouest de Paris ?",
+      "ground_truth": "est",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "medium",
+        "entities": [
+          "Strasbourg",
+          "Paris"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_099",
+      "question": "Lille est au nord ou au sud de Paris ?",
+      "ground_truth": "nord",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "easy",
+        "entities": [
+          "Lille",
+          "Paris"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_100",
+      "question": "Nice est a l'est ou a l'ouest de Marseille ?",
+      "ground_truth": "est",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu1",
+        "difficulty": "easy",
+        "entities": [
+          "Nice",
+          "Marseille"
+        ],
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_101",
+      "question": "Quels sont les monuments importants de Paris ?",
+      "ground_truth": "Tour Eiffel, Louvre, Arc de Triomphe",
+      "category": "retrieval_factuel",
+      "task_type": "retrieval",
+      "metadata": {
+        "source_etudiant": "Etu2",
+        "difficulty": "medium",
+        "requires_spatial": false,
+        "relevant_docs": [
+          "Paris",
+          "monuments"
+        ]
+      }
+    },
+    {
+      "id": "q_102",
+      "question": "Quels fleuves traversent la France ?",
+      "ground_truth": "Seine, Loire, Rhone, Garonne",
+      "category": "retrieval_factuel",
+      "task_type": "retrieval",
+      "metadata": {
+        "source_etudiant": "Etu2",
+        "difficulty": "medium",
+        "requires_spatial": false,
+        "relevant_docs": [
+          "France",
+          "fleuves"
+        ]
+      }
+    },
+    {
+      "id": "q_125",
+      "question": "Quelles sont les specialites culinaires de Lyon ?",
+      "ground_truth": "Quenelles, rosette, cervelle de canut",
+      "category": "retrieval_factuel",
+      "task_type": "retrieval",
+      "metadata": {
+        "source_etudiant": "Etu2",
+        "difficulty": "medium",
+        "requires_spatial": false,
+        "relevant_docs": [
+          "Lyon",
+          "gastronomie"
+        ]
+      }
+    },
+    {
+      "id": "q_149",
+      "question": "Quels sont les quartiers de Marseille ?",
+      "ground_truth": "Vieux-Port, Panier, Belle de Mai",
+      "category": "retrieval_factuel",
+      "task_type": "retrieval",
+      "metadata": {
+        "source_etudiant": "Etu2",
+        "difficulty": "medium",
+        "requires_spatial": false,
+        "relevant_docs": [
+          "Marseille",
+          "quartiers"
+        ]
+      }
+    },
+    {
+      "id": "q_150",
+      "question": "Quelles villes sont traversees par la Loire ?",
+      "ground_truth": "Nantes, Tours, Orleans",
+      "category": "retrieval_factuel",
+      "task_type": "retrieval",
+      "metadata": {
+        "source_etudiant": "Etu2",
+        "difficulty": "hard",
+        "requires_spatial": false,
+        "relevant_docs": [
+          "Loire",
+          "villes"
+        ]
+      }
+    },
+    {
+      "id": "q_151",
+      "question": "Quelles villes se trouvent a moins de 100km de Paris ?",
+      "ground_truth": "Versailles, Saint-Germain-en-Laye, Fontainebleau",
+      "category": "spatiale_proximity",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu4",
+        "difficulty": "hard",
+        "requires_spatial": true,
+        "gold_calculation": {
+          "radius_km": 100
+        }
+      }
+    },
+    {
+      "id": "q_152",
+      "question": "Quelle est la ville la plus proche de Marseille ?",
+      "ground_truth": "Aix-en-Provence",
+      "category": "spatiale_proximity",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu4",
+        "difficulty": "medium",
+        "requires_spatial": true,
+        "gold_calculation": {
+          "distance_km": 30
+        }
+      }
+    },
+    {
+      "id": "q_175",
+      "question": "Quelles villes sont au nord-est de Toulouse ?",
+      "ground_truth": "Albi, Castres",
+      "category": "spatiale_direction",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu4",
+        "difficulty": "hard",
+        "requires_spatial": true,
+        "gold_calculation": {
+          "direction": "nord-est"
+        }
+      }
+    },
+    {
+      "id": "q_199",
+      "question": "Combien de villes se trouvent entre Lyon et Marseille ?",
+      "ground_truth": "5",
+      "category": "spatiale_proximity",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu4",
+        "difficulty": "hard",
+        "requires_spatial": true
+      }
+    },
+    {
+      "id": "q_200",
+      "question": "Quelle ville est au milieu entre Paris et Lyon ?",
+      "ground_truth": "Dijon",
+      "category": "spatiale_proximity",
+      "task_type": "generation",
+      "metadata": {
+        "source_etudiant": "Etu4",
+        "difficulty": "hard",
+        "requires_spatial": true,
+        "gold_calculation": {
+          "midpoint": true
+        }
+      }
+    }
+  ]
+}
