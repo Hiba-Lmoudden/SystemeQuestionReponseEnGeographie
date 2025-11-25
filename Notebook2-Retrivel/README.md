@@ -16,17 +16,17 @@
 
 **Key Results:**
 
-**- ✅ 98.8% Hit Rate@5 with E5 embeddings**
+**- 98.8% Hit Rate@5 with E5 embeddings**
 
-**- ✅ 0.979 MRR (Mean Reciprocal Rank)**
+**- 0.979 MRR (Mean Reciprocal Rank)**
 
-**- ✅ 8 configurations tested (4 models × 2 chunk sizes)**
+**- 8 configurations tested (4 models × 2 chunk sizes)**
 
-**- ✅ 80 geographic questions evaluated**
+**- 80 geographic questions evaluated**
 
 
 
-**## 📊 Quick Stats**
+**## Quick Stats**
 
 
 
@@ -58,7 +58,7 @@
 
 
 
-**## 📁 Repository Structure**
+**## Repository Structure**
 
 
 
@@ -74,7 +74,7 @@
 
 
 
-**## 🔬 Methodology**
+**## Methodology**
 
 
 
@@ -88,33 +88,25 @@
 
 
 
-**## 📈 Key Findings**
+**## Key Findings**
 
 
 
-**- ✅ **E5 is the best model** (0.979 MRR)**
+**- **E5 is the best model** (0.979 MRR)**
 
-**- ✅ **Neural > TF-IDF** (+3-4% Hit Rate, +8-9% MRR)**
+**- **Neural > TF-IDF** (+3-4% Hit Rate, +8-9% MRR)**
 
-**- ✅ **512 chars > 512 tokens** (marginal, ~1-2%)**
+**- **512 chars > 512 tokens** (marginal, ~1-2%)**
 
-**- ✅ **Top-5 is optimal** (98.8% accuracy)**
+**- **Top-5 is optimal** (98.8% accuracy)**
 
 
 
-**## 👤 Author**
+**## Author**
 
 
 
 **Osama BAAZZI**  
 
 **November 2025**
-
-
-
-**## 📜 License**
-
-
-
-**MIT License**
 
