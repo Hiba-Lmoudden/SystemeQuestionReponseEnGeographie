@@ -70,6 +70,8 @@
 
 **- `results/` - Metrics \& visualizations**
 
+**- `rapport/` - LaTeX \& PDF rapport**
+
 
 
 **## 🔬 Methodology**

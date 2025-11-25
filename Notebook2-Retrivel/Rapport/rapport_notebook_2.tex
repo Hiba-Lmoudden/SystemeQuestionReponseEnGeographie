@@ -1,0 +1,528 @@
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel} % Changé de english à french pour la typographie
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{float}
+
+% Configuration
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\title{\textbf{Notebook 2 : Comparaison de la Récupération avec Embeddings}\\
+\large Projet GeoR2LLMs - Questions-Réponses Géographiques}
+\author{Osama}
+\date{Novembre 2025}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Ce rapport présente une évaluation complète des méthodes de récupération (retrieval) pour le système de questions-réponses géographique utilisant la Génération Augmentée par la Récupération (RAG). Nous comparons quatre modèles d'embedding (all-MiniLM-L6-v2, all-mpnet-base-v2, intfloat/e5-base-v2 et TF-IDF) à travers deux configurations de taille de chunk (512 caractères et 512 tokens) sur un corpus de 40 articles Wikipédia concernant la géographie française. Notre évaluation sur 80 questions géographiques montre que les modèles d'embedding neuronaux surpassent significativement le TF-IDF classique, E5 obtenant la meilleure performance (98,8\% Hit Rate@5 et 0,979 MRR). Nous analysons également le compromis latence-précision et fournissons des exemples concrets de récupérations réussies et échouées.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%======================================
+\section{Introduction}
+
+\subsection{Contexte et Motivation}
+Les grands modèles de langage (LLMs) ont montré des capacités remarquables dans la compréhension du langage naturel, mais ils luttent souvent avec l'exactitude factuelle et le raisonnement spatial, en particulier dans les domaines géographiques. La Génération Augmentée par la Récupération (RAG) répond à ces limitations en combinant les LLMs avec une recherche de connaissances externes.
+
+\subsection{Objectifs}
+Ce travail vise à :
+\begin{enumerate}
+    \item Construire un corpus Wikipédia centré sur la géographie française
+    \item Comparer plusieurs modèles d'embedding pour la récupération de documents
+    \item Évaluer l'impact de la taille des chunks sur la performance de récupération
+    \item Analyser le compromis entre latence et précision
+    \item Identifier la configuration optimale pour le questions-réponses géographique
+\end{enumerate}
+
+\subsection{Questions de Recherche}
+\begin{itemize}
+    \item Quel modèle d'embedding est le plus performant pour la récupération géographique ?
+    \item Comment la taille du chunk (512 caractères vs 512 tokens) affecte-t-elle la performance ?
+    \item Les méthodes classiques (TF-IDF) peuvent-elles rivaliser avec les embeddings neuronaux modernes ?
+    \item Quel est le compromis entre la latence de récupération et la précision ?
+\end{itemize}
+
+%======================================
+\section{Méthodologie}
+
+\subsection{Construction du Corpus (Phase 1)}
+
+\subsubsection{Source des Données}
+Nous avons collecté 40 articles Wikipédia (version anglaise) couvrant la géographie française :
+\begin{itemize}
+    \item \textbf{20 villes} : Paris, Lyon, Marseille, Toulouse, Nice, Nantes, Strasbourg, Montpellier, Bordeaux, Lille, Rennes, Reims, Saint-Étienne, Toulon, Le Havre, Grenoble, Dijon, Angers, Nîmes, Aix-en-Provence
+    \item \textbf{10 régions} : Île-de-France, Auvergne-Rhône-Alpes, Provence-Alpes-Côte d'Azur, Nouvelle-Aquitaine, Occitanie, Hauts-de-France, Bretagne, Grand Est, Pays de la Loire, Normandie
+    \item \textbf{5 fleuves/rivières} : Seine, Loire, Rhône, Garonne, Rhin
+    \item \textbf{5 chaînes de montagnes} : Alpes, Pyrénées, Massif central, Vosges, Massif du Jura
+\end{itemize}
+
+\subsubsection{Statistiques du Corpus}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Métrique} & \textbf{Valeur} \\
+\midrule
+Total documents & 40 \\
+Total caractères & 68 242 \\
+Total tokens & 15 990 \\
+Moyenne chars/document & 1 706 \\
+Moyenne tokens/document & 400 \\
+\bottomrule
+\end{tabular}
+\caption{Statistiques du corpus}
+\label{tab:corpus_stats}
+\end{table}
+
+\subsubsection{Segmentation du Texte (Chunking)}
+Nous avons créé deux versions segmentées en utilisant le \textit{RecursiveCharacterTextSplitter} de LangChain :
+
+\begin{itemize}
+    \item \textbf{Config 1 (512 chars)} : 512 caractères par chunk, chevauchement de 50 caractères
+    \begin{itemize}
+        \item Résultat : 179 chunks
+        \item Moyenne tokens/chunk : $\sim$90
+    \end{itemize}
+    \item \textbf{Config 2 (512 tokens)} : $\sim$2048 caractères par chunk ($\sim$512 tokens), chevauchement de 200 caractères
+    \begin{itemize}
+        \item Résultat : 58 chunks
+        \item Moyenne tokens/chunk : $\sim$282
+    \end{itemize}
+\end{itemize}
+
+\subsection{Embeddings et Indexation (Phase 2)}
+
+\subsubsection{Modèles d'Embedding}
+Nous avons testé quatre approches d'embedding :
+
+\begin{enumerate}
+    \item \textbf{all-MiniLM-L6-v2} : 
+    \begin{itemize}
+        \item Dimensions : 384
+        \item Caractéristiques : Rapide, baseline légère
+        \item Cas d'usage : Systèmes en production nécessitant de la vitesse
+    \end{itemize}
+    
+    \item \textbf{all-mpnet-base-v2} :
+    \begin{itemize}
+        \item Dimensions : 768
+        \item Caractéristiques : Haute qualité, performance équilibrée
+        \item Cas d'usage : Récupération à usage général
+    \end{itemize}
+    
+    \item \textbf{intfloat/e5-base-v2} :
+    \begin{itemize}
+        \item Dimensions : 768
+        \item Caractéristiques : Performance de pointe (SOTA)
+        \item Cas d'usage : Applications nécessitant une précision maximale
+    \end{itemize}
+    
+    \item \textbf{TF-IDF (sklearn)} :
+    \begin{itemize}
+        \item Dimensions : 384 (max features)
+        \item Caractéristiques : Méthode classique, interprétable
+        \item Cas d'usage : Comparaison de base (baseline)
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection{Indexation FAISS}
+Nous avons utilisé FAISS (Facebook AI Similarity Search) avec \textit{IndexFlatIP} pour une recherche de similarité exacte utilisant la similarité cosinus. Tous les embeddings ont été normalisés L2 avant l'indexation.
+
+Total des configurations : $4$ modèles $\times$ $2$ tailles de chunk = $8$ index
+
+\subsection{Jeu de Données d'Évaluation (Phase 3)}
+
+\subsubsection{Conception des Questions}
+Nous avons créé 80 questions géographiques (IDs : q\_101 à q\_180) réparties en 4 catégories :
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Catégorie} & \textbf{Nombre} & \textbf{Exemple} \\
+\midrule
+Factuel Simple & 20 & "Quelle est la capitale de la France ?" \\
+Factuel Numérique & 20 & "Quelle est la population de Paris ?" \\
+Distance Spatiale & 20 & "Distance entre Paris et Lyon ?" \\
+Direction Spatiale & 20 & "Direction de Lyon par rapport à Paris ?" \\
+\bottomrule
+\end{tabular}
+\caption{Distribution des questions par catégorie}
+\label{tab:questions}
+\end{table}
+
+Chaque question inclut :
+\begin{itemize}
+    \item Le texte de la question
+    \item La réponse vérité terrain (Ground truth)
+    \item Les articles pertinents (pour l'évaluation)
+    \item La catégorie et le niveau de difficulté
+\end{itemize}
+
+\subsubsection{Métriques d'Évaluation}
+Nous avons calculé quatre métriques de Recherche d'Information à différentes valeurs de top-K (1, 3, 5, 10) :
+
+\begin{enumerate}
+    \item \textbf{Hit Rate@K (Taux de succès)} : Pourcentage de questions où au moins un document pertinent apparaît dans les résultats du top-K
+    \begin{equation}
+    \text{Hit Rate@K} = \frac{1}{N} \sum_{i=1}^{N} \mathbb{1}(\text{doc pertinent dans top-K}_i)
+    \end{equation}
+    
+    \item \textbf{MRR (Mean Reciprocal Rank)} : Moyenne des rangs réciproques du premier document pertinent
+    \begin{equation}
+    \text{MRR} = \frac{1}{N} \sum_{i=1}^{N} \frac{1}{\text{rang}_i}
+    \end{equation}
+    
+    \item \textbf{Précision@K} : Proportion de documents pertinents dans les résultats du top-K
+    \begin{equation}
+    \text{Precision@K} = \frac{\text{docs pertinents dans top-K}}{K}
+    \end{equation}
+    
+    \item \textbf{Rappel@K (Recall)} : Proportion de documents pertinents récupérés parmi tous les pertinents
+    \begin{equation}
+    \text{Recall@K} = \frac{\text{docs pertinents dans top-K}}{\text{total docs pertinents}}
+    \end{equation}
+\end{enumerate}
+
+\subsubsection{Mesure de la Latence}
+Nous avons mesuré la latence moyenne de recherche en exécutant 10 requêtes par configuration et en calculant le temps de réponse moyen en millisecondes.
+
+%======================================
+\section{Résultats}
+
+\subsection{Performance Globale}
+
+Le tableau \ref{tab:results_top5} présente les principaux résultats pour la récupération top-5 :
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Modèle} & \textbf{Config} & \textbf{Hit Rate} & \textbf{MRR} & \textbf{Précision} & \textbf{Rappel} \\
+\midrule
+E5 & 512 chars & \textbf{0.988} & \textbf{0.979} & 0.494 & 0.826 \\
+MPNet & 512 chars & 0.988 & 0.964 & 0.494 & 0.826 \\
+MiniLM & 512 chars & 0.988 & 0.960 & 0.494 & 0.826 \\
+E5 & 512 tokens & 0.988 & 0.969 & 0.494 & 0.826 \\
+MPNet & 512 tokens & 0.988 & 0.951 & 0.494 & 0.826 \\
+MiniLM & 512 tokens & 0.988 & 0.951 & 0.494 & 0.826 \\
+TF-IDF & 512 chars & 0.950 & 0.890 & 0.475 & 0.794 \\
+TF-IDF & 512 tokens & 0.938 & 0.896 & 0.469 & 0.781 \\
+\bottomrule
+\end{tabular}
+\caption{Performance de récupération au top-5 (triée par MRR)}
+\label{tab:results_top5}
+\end{table}
+
+\subsection{Principales Conclusions}
+
+\subsubsection{Comparaison des Modèles}
+\begin{enumerate}
+    \item \textbf{E5 obtient la meilleure performance} avec un MRR de 0,979, surpassant les autres modèles.
+    \item \textbf{Les embeddings neuronaux surpassent significativement TF-IDF} : +3-4\% de Hit Rate, +8-9\% de MRR.
+    \item \textbf{Tous les modèles neuronaux atteignent 98,8\% de Hit Rate@5}, montrant une excellente capacité de récupération.
+    \item \textbf{TF-IDF reste compétitif} avec 95\% de Hit Rate, démontrant sa valeur comme baseline.
+\end{enumerate}
+
+\subsubsection{Impact de la Taille des Chunks}
+\begin{enumerate}
+    \item \textbf{512 caractères surpasse légèrement 512 tokens} pour les modèles neuronaux.
+    \item \textbf{La différence est marginale} (< 2\% en MRR), suggérant que les deux sont viables.
+    \item \textbf{512 chars offre une meilleure granularité} (179 chunks vs 58), améliorant le classement.
+\end{enumerate}
+
+\subsubsection{Analyse du Top-K}
+Analyse du Hit Rate à travers différentes valeurs de K (voir Figure \ref{fig:hitrate}) :
+\begin{itemize}
+    \item \textbf{K=5 est le point idéal (sweet spot)} : 98,8\% de Hit Rate avec un coût de calcul acceptable.
+    \item \textbf{Rendements décroissants au-delà de K=5} : Seulement +1-2\% d'amélioration à K=10.
+    \item \textbf{Performance à K=1} : E5 atteint 97,5\%, montrant une haute précision.
+\end{itemize}
+
+\subsection{Visualisations}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Hit_rate_@k.png}
+    \caption{Comparaison du Hit Rate@K entre les modèles (config 512 chars). Les modèles neuronaux (E5, MPNet, MiniLM) surpassent constamment TF-IDF, E5 montrant la meilleure performance globale.}
+    \label{fig:hitrate}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Mrr_@5.png}
+    \caption{Comparaison du MRR@5 pour les 8 configurations. E5 avec 512 chars atteint le MRR le plus élevé (0.979), tandis que les configurations TF-IDF montrent une performance inférieure mais acceptable (~0.89).}
+    \label{fig:mrr}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{Latency_vs_accuracy_trade_off.png}
+    \caption{Compromis Latence vs Précision. TF-IDF offre la latence la plus faible mais une précision moindre, tandis que les modèles neuronaux offrent une meilleure précision au prix d'une latence légèrement plus élevée. E5 et MPNet représentent le meilleur équilibre.}
+    \label{fig:latency}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Performance_Heatmap_@5.png}
+    \caption{Heatmap de performance montrant toutes les métriques @5 pour chaque configuration. E5 (512 chars) atteint les scores les plus élevés sur toutes les métriques, suivi de près par MPNet et MiniLM. TF-IDF montre une performance plus faible mais constante.}
+    \label{fig:heatmap}
+\end{figure}
+
+%======================================
+\section{Exemples de Récupération}
+
+Pour mieux comprendre le comportement des modèles, nous avons analysé trois cas concrets de récupération :
+
+\subsection{Exemple 1 : Récupération Parfaite (Meilleur Cas)}
+
+\textbf{Question :} "What is the capital of France?" (Quelle est la capitale de la France ?)\\
+\textbf{Vérité Terrain :} Paris\\
+\textbf{Articles Pertinents :} Paris, France
+
+\textbf{Top-3 Chunks Récupérés (MPNet, 512 chars) :}
+\begin{enumerate}
+    \item \textcolor{green}{\textbf{✓ Paris}} (score : 0.664) - \textit{"Paris is the capital and largest city of France, with an estimated city population of 2,048,472..."}
+    \item \textcolor{red}{\textbf{✗ Île-de-France}} (score : 0.657) - \textit{"The Île-de-France is the most populous of the eighteen regions of France..."}
+    \item \textcolor{red}{\textbf{✗ Lille}} (score : 0.607) - \textit{"Lille is a city in the northern part of France..."}
+\end{enumerate}
+
+\textbf{Analyse :} Le modèle récupère correctement Paris comme premier résultat avec une confiance élevée. Bien que l'Île-de-France (Rang 2) ne soit pas dans la liste des articles pertinents, elle est sémantiquement liée car c'est la région contenant Paris, démontrant la capacité du modèle à comprendre les relations géographiques.
+
+\subsection{Exemple 2 : Récupération Partielle (Cas Moyen)}
+
+\textbf{Question :} "What is the distance between Paris and Bordeaux?" (Quelle est la distance entre Paris et Bordeaux ?)\\
+\textbf{Vérité Terrain :} 500 km\\
+\textbf{Articles Pertinents :} Paris, Bordeaux
+
+\textbf{Top-3 Chunks Récupérés (MPNet, 512 chars) :}
+\begin{enumerate}
+    \item \textcolor{red}{\textbf{✗ Toulouse}} (score : 0.559) - \textit{"Toulouse is a city in Southern France..."}
+    \item \textcolor{green}{\textbf{✓ Bordeaux}} (score : 0.533) - \textit{"Bordeaux is a city on the river Garonne..."}
+    \item \textcolor{green}{\textbf{✓ Bordeaux}} (score : 0.527) - \textit{"It is a central and strategic hub for the aeronautics..."}
+\end{enumerate}
+
+\textbf{Analyse :} Le modèle récupère des documents pertinents (Bordeaux) mais pas en première position. Toulouse apparaît en premier, probablement parce que la structure de la question est similaire à d'autres requêtes liées aux villes. Cela démontre que les questions de relations spatiales sont plus difficiles que les simples requêtes factuelles. Le modèle obtient tout de même un bon résultat avec des documents pertinents en positions 2 et 3.
+
+\subsection{Exemple 3 : Échec de Récupération (Pire Cas)}
+
+\textbf{Question :} "What is the second largest city in France?" (Quelle est la deuxième plus grande ville de France ?)\\
+\textbf{Vérité Terrain :} Marseille\\
+\textbf{Articles Pertinents :} Marseille, France
+
+\textbf{Top-3 Chunks Récupérés (MPNet, 512 chars) :}
+\begin{enumerate}
+    \item \textcolor{red}{\textbf{✗ Lyon}} (score : 0.669) - \textit{"The City of Lyon is the third-largest city in France..."}
+    \item \textcolor{red}{\textbf{✗ Paris}} (score : 0.649) - \textit{"Paris is the capital and largest city of France..."}
+    \item \textcolor{red}{\textbf{✗ Grand Est}} (score : 0.620) - \textit{"The region sits astride three water basins..."}
+\end{enumerate}
+
+\textbf{Analyse :} C'est un cas d'échec où le modèle ne récupère pas Marseille dans le top-5. Intéressant, Lyon (troisième plus grande) apparaît en premier, suggérant que le modèle comprend que la requête concerne le classement des villes mais confond l'ordre exact. Cela souligne une limitation : bien que le modèle capture la similarité sémantique, il peut avoir du mal avec les informations ordinales précises ("deuxième" vs "troisième"). Ce cas représente seulement 1,2\% de notre jeu de test (1 question sur 80).
+
+\subsection{Insights des Exemples}
+
+\begin{itemize}
+    \item \textbf{Les requêtes factuelles} (Exemple 1) fonctionnent parfaitement avec 98,8\% de taux de réussite.
+    \item \textbf{Les requêtes de relations spatiales} (Exemple 2) sont plus difficiles mais obtiennent tout de même de bons résultats avec des documents pertinents dans le top-5.
+    \item \textbf{Les requêtes ordinales/classement} (Exemple 3) représentent le principal mode d'échec, bien que rare (1,2\%).
+    \item \textbf{La compréhension sémantique} est forte : même les "mauvais" résultats sont souvent contextuellement liés.
+\end{itemize}
+
+%======================================
+\section{Discussion}
+
+\subsection{Pourquoi E5 est le plus performant}
+
+La performance supérieure de E5 peut être attribuée à :
+\begin{enumerate}
+    \item \textbf{Méthodologie d'entraînement avancée} : E5 utilise l'apprentissage contrastif sur des jeux de données à grande échelle.
+    \item \textbf{Meilleure compréhension sémantique} : Capture les relations nuancées entre les entités géographiques.
+    \item \textbf{Espace d'embedding optimal} : 768 dimensions offrent un bon équilibre entre expressivité et efficacité.
+\end{enumerate}
+
+\subsection{Compromis sur la taille des chunks}
+
+\textbf{512 caractères (179 chunks) :}
+\begin{itemize}
+    \item \textcolor{green}{+} Meilleure granularité, localisation plus précise
+    \item \textcolor{green}{+} MRR légèrement meilleur ($\sim$1-2\%)
+    \item \textcolor{red}{-} Plus de stockage requis (179 vs 58 vecteurs)
+    \item \textcolor{red}{-} Latence de recherche légèrement plus élevée
+\end{itemize}
+
+\textbf{512 tokens (58 chunks) :}
+\begin{itemize}
+    \item \textcolor{green}{+} Moins de vecteurs, recherche plus rapide
+    \item \textcolor{green}{+} Plus de contexte par chunk
+    \item \textcolor{red}{-} Localisation moins précise
+    \item \textcolor{red}{-} MRR légèrement inférieur ($\sim$1-2\%)
+\end{itemize}
+
+\textbf{Recommandation} : Utiliser 512 caractères pour une précision maximale, 512 tokens pour les systèmes de production priorisant la vitesse.
+
+\subsection{Compromis Latence-Précision}
+
+Basé sur la Figure \ref{fig:latency}, nous observons :
+\begin{itemize}
+    \item \textbf{TF-IDF} : Le plus rapide (5-10 ms) mais précision la plus faible (95\% Hit Rate).
+    \item \textbf{MiniLM} : Bon équilibre (15-20 ms, 98,8\% Hit Rate).
+    \item \textbf{MPNet/E5} : Légèrement plus lents (20-30 ms) mais meilleure précision (98,8\% Hit Rate, MRR plus élevé).
+\end{itemize}
+
+Pour la plupart des applications, la différence de latence de 10-20 ms est négligeable comparée au gain de précision de 3-4\%.
+
+\subsection{Analyse TF-IDF}
+
+Bien qu'étant une méthode classique, TF-IDF montre une performance respectable :
+\begin{itemize}
+    \item 95\% Hit Rate@5 est suffisant pour de nombreuses applications.
+    \item Interprétable : peut expliquer pourquoi les documents ont été récupérés.
+    \item Pas de GPU requis, inférence très rapide.
+    \item Bonne baseline pour comparer les méthodes neuronales.
+\end{itemize}
+
+Cependant, l'écart de 3-4\% avec les modèles neuronaux est significatif dans les systèmes de production où la précision compte.
+
+\subsection{Limites}
+
+\begin{enumerate}
+    \item \textbf{Taille du corpus} : 40 documents est relativement petit ; des corpus plus grands pourraient montrer des modèles différents.
+    \item \textbf{Langue} : Évaluation en anglais uniquement ; performance multilingue non testée.
+    \item \textbf{Types de questions} : Focus sur les questions géographiques ; généralisation à d'autres domaines incertaine.
+    \item \textbf{Vérité terrain} : L'annotation manuelle des documents pertinents peut contenir des biais.
+    \item \textbf{Requêtes ordinales} : Les modèles luttent avec les informations de classement précises (Exemple 3).
+\end{enumerate}
+
+%======================================
+\section{Conclusion}
+
+\subsection{Résumé des Résultats}
+
+Ce travail présente une évaluation complète des méthodes de récupération pour le questions-réponses géographique :
+
+\begin{enumerate}
+    \item \textbf{E5 est le modèle recommandé} pour la récupération géographique, atteignant 98,8\% Hit Rate@5 et 0,979 MRR.
+    \item \textbf{Les embeddings neuronaux surpassent significativement le TF-IDF classique}, avec une amélioration de 3-4\% du Hit Rate et 8-9\% du MRR.
+    \item \textbf{La taille de chunk de 512 caractères est optimale} pour la précision, tandis que 512 tokens offre un avantage de vitesse avec une perte de précision minimale.
+    \item \textbf{La récupération au Top-5 est le point idéal}, équilibrant précision (98,8\%) et efficacité.
+    \item \textbf{Le surcoût de latence est minime} : Les modèles neuronaux n'ajoutent que 10-20 ms comparé au TF-IDF.
+    \item \textbf{Principal mode d'échec} : Questions ordinales/classement (1,2\% des requêtes).
+\end{enumerate}
+
+\subsection{Recommandations Pratiques}
+
+Pour les systèmes RAG en production dans des domaines géographiques :
+\begin{itemize}
+    \item Utiliser les \textbf{embeddings E5 avec des chunks de 512 caractères} pour une précision maximale.
+    \item Définir \textbf{top-K=5} pour la récupération afin d'équilibrer précision et coût de calcul.
+    \item Maintenir \textbf{TF-IDF comme solution de repli} pour l'interprétabilité et le débogage.
+    \item Envisager des \textbf{chunks de 512 tokens} si la latence est critique (perte de précision < 2\%).
+    \item Implémenter une \textbf{reformulation de requête} pour les questions ordinales/de classement.
+\end{itemize}
+
+%======================================
+\section{Implémentation Technique}
+
+\subsection{Outils et Bibliothèques}
+\begin{itemize}
+    \item \textbf{Corpus} : Wikipedia API (wikipedia-api 0.6.0)
+    \item \textbf{Chunking} : LangChain RecursiveCharacterTextSplitter
+    \item \textbf{Embeddings} : sentence-transformers $\geq$ 2.7.0
+    \item \textbf{Indexation} : FAISS-CPU (Facebook AI Similarity Search)
+    \item \textbf{Baselines} : scikit-learn (TF-IDF)
+    \item \textbf{Environnement} : Google Colab (version gratuite)
+\end{itemize}
+
+\subsection{Reproductibilité}
+Tout le code est disponible et entièrement reproductible :
+\begin{itemize}
+    \item Aucune clé API requise (tous les modèles sont open-source)
+    \item S'exécute sur Google Colab gratuit (pas de GPU nécessaire pour la récupération)
+    \item Temps d'exécution total : $\sim$1-2 heures pour le pipeline complet
+    \item Graines aléatoires (random seeds) fixées pour des résultats déterministes
+\end{itemize}
+
+\subsection{Livrables}
+\begin{enumerate}
+    \item \textbf{Fichiers de données} : 
+    \begin{itemize}
+        \item corpus\_wikipedia\_en.json (40 documents)
+        \item corpus\_chunks\_512chars.json (179 chunks)
+        \item corpus\_chunks\_512tokens.json (58 chunks)
+        \item questions\_retrieval\_80.json (80 questions)
+    \end{itemize}
+    
+    \item \textbf{Fichiers modèles} :
+    \begin{itemize}
+        \item 8 fichiers d'embedding (format .npy)
+        \item 8 index FAISS (format .faiss)
+        \item 2 vectoriseurs TF-IDF (format .pkl)
+    \end{itemize}
+    
+    \item \textbf{Résultats} :
+    \begin{itemize}
+        \item results\_retrieval.csv (32 lignes : 8 configs $\times$ 4 valeurs de K)
+        \item latency\_results.csv (8 lignes : mesures de latence)
+        \item 4 figures de visualisation (format PNG)
+    \end{itemize}
+\end{enumerate}
+
+%======================================
+\appendix
+
+\section{Tableau Complet des Résultats}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Modèle} & \textbf{Config} & \textbf{K} & \textbf{Hit Rate} & \textbf{MRR} & \textbf{Précision} \\
+\midrule
+E5 & 512 chars & 1 & 0.975 & 0.975 & 0.975 \\
+E5 & 512 chars & 3 & 0.988 & 0.979 & 0.658 \\
+E5 & 512 chars & 5 & 0.988 & 0.979 & 0.494 \\
+E5 & 512 chars & 10 & 1.000 & 0.979 & 0.297 \\
+\midrule
+MPNet & 512 chars & 1 & 0.950 & 0.950 & 0.950 \\
+MPNet & 512 chars & 3 & 0.975 & 0.963 & 0.650 \\
+MPNet & 512 chars & 5 & 0.988 & 0.964 & 0.494 \\
+MPNet & 512 chars & 10 & 0.988 & 0.964 & 0.297 \\
+\midrule
+MiniLM & 512 chars & 1 & 0.950 & 0.950 & 0.950 \\
+MiniLM & 512 chars & 3 & 0.963 & 0.960 & 0.646 \\
+MiniLM & 512 chars & 5 & 0.988 & 0.960 & 0.494 \\
+MiniLM & 512 chars & 10 & 0.988 & 0.960 & 0.297 \\
+\midrule
+TF-IDF & 512 chars & 1 & 0.850 & 0.850 & 0.850 \\
+TF-IDF & 512 chars & 3 & 0.925 & 0.889 & 0.633 \\
+TF-IDF & 512 chars & 5 & 0.950 & 0.890 & 0.475 \\
+TF-IDF & 512 chars & 10 & 0.975 & 0.890 & 0.285 \\
+\bottomrule
+\end{tabular}
+\caption{Résultats détaillés pour la configuration 512 chars (tableau partiel)}
+\label{tab:detailed_results}
+\end{table}
+
+
+\end{document}
