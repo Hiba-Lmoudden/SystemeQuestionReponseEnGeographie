@@ -1,54 +1,72 @@
-# Système Question-Réponse Géospatial : Évaluation de l'Architecture RAG Hybride (LLM + Tool-Use) - Phase 4
+#  Système Question-Réponse Géospatial : Évaluation de l'Architecture RAG Hybride (LLM + Tool-Use) - Phase 4
 
-Ce projet démontre la nécessité d'intégrer des outils de calcul spécialisés pour atteindre une **précision absolue** sur les requêtes géospatiales.
-
-L'objectif de cette phase était d'implémenter et d'évaluer une **Architecture RAG Hybride (Router)**, en mesurant l'apport du **calcul spatial précis (Tool-Use)** pour répondre aux requêtes de distance, de direction et de proximité.
-
-##  Principe de l'Architecture Hybride
-
-Le LLM, jouant le rôle d'**Agent-Routeur**, prend la décision critique :
-1.  Si la requête est factuelle ou simple (e.g., "Quelle est la population de Paris?"), elle est traitée par le RAG (Récupération et Synthèse textuelle).
-2.  Si la requête est spatiale et nécessite un calcul précis (e.g., "Distance entre A et B?"), elle est **déléguée** au **Module Spatial (Tool-Use)** pour garantir la vérité numérique.
+Cette phase du projet a pour objectif d'implémenter et d'évaluer une **Architecture RAG Hybride (Router)**, en mesurant l'apport du calcul spatial précis (**Tool-Use**) pour répondre aux requêtes géospatiales, comparativement aux approches purement textuelles (LLM Seul et RAG Texte Seul).
 
 ---
 
-##  Module Spatial Implémenté (Tool-Use)
+##  Le Problème de la Précision Géospatiale
 
-Le **Module Spatial** est le cœur de l'approche hybride. Il utilise des formules géodésiques précises (`geopy` et Haversine) sur une base de données de 20 villes françaises pour fournir des réponses exactes.
+Les phases précédentes ont montré que les LLMs seuls échouent massivement sur les calculs spatiaux précis (distance, direction, proximité). La solution implémentée ici est de transformer le LLM en **Agent-Routeur** capable de déléguer ces tâches au module externe spécialisé.
 
-| Fonction Spatiale | Rôle | Précision Garantie |
+---
+
+##  Le Module Spatial (Tool-Use)
+
+Le **Module Spatial** est un ensemble de fonctions Python basées sur des bibliothèques de géodésie (`geopy`) pour garantir une **vérité numérique absolue** sur les calculs. Il opère sur une base de données de 20 villes françaises.
+
+| Fonction Spatiale | Description | Précision Garantie |
 | :--- | :--- | :--- |
-| `distance_km` | Calcul de la distance géodésique (au centième près) entre deux villes. | Absolue (0.00 km d'erreur moyenne) |
-| `direction_cardinale_calc` | Conversion de l'azimut en direction cardinale (N, SE, O, etc.). | 100% d'Accuracy Cardinale |
-| `cities_within_radius` | Filtrage des villes dans un rayon donné. | Exactitude des listes |
-| `k_nearest_neighbors` | Détermination des `k` villes les plus proches. | Exactitude des listes |
+| `distance_km` | Calcule la distance géodésique (au centième près) entre deux villes. | Kilomètres |
+| `direction_cardinale_calc` | Convertit l'azimut entre deux villes en une direction cardinale (N, SE, O, etc.). | Précision angulaire |
+| `cities_within_radius` | Liste les villes se trouvant dans un rayon spécifié autour d'une ville centrale. | Calcul séquentiel + Filtrage |
+| `k_nearest_neighbors` | Détermine les `k` villes les plus proches d'une ville centrale. | Calcul séquentiel + Tri |
 
 ---
 
-##  Synthèse des Résultats d'Évaluation (50 Questions)
+## 📈 Méthodologie et Corpus de Test
 
-L'évaluation comparative sur 50 requêtes géospatiales démontre un avantage net pour l'architecture Hybride.
+Le benchmark a été réalisé sur un **corpus de 50 questions Gold Standard** englobant tous les types de requêtes spatiales.
+
+| Catégorie | Nombre de Questions |
+| :--- | :--- |
+| Distance | 20 |
+| Direction (Cardinal) | 20 |
+| Proximité (Rayon / KNN) | 10 |
+| **Total** | 50 |
+
+**Trois architectures ont été simulées et évaluées :**
+
+* **LLM Seul (Baseline) :** Tentative de réponse sans contexte factuel.
+* **RAG Texte Seul :** Utilise un contexte textuel (coordonnées, population) mais n'a pas accès à un outil de calcul.
+* **RAG Hybride (Router) :** Le LLM identifie la nature spatiale de la requête et la délègue à l'outil spatial pour un calcul précis. (Simulation d'un routeur parfait).
+
+---
+
+##  Résultats Clés : L'Apport du Tool-Use
+
+L'intégration du module de calcul a transformé la performance sur les tâches spatiales, validant l'architecture hybride.
 
 ### Comparaison des Métriques de Précision
 
 | Métrique | LLM Seul (Baseline) | RAG Texte Seul | **RAG Hybride (Router)** |
 | :--- | :--- | :--- | :--- |
-| **Erreur Moyenne de Distance** (km) | 289.48 | 337.12 | **0.00** |
-| **Accuracy Cardinale** | 80.00% | 85.00% | **100.00%** |
-| **Accuracy Générale** (50 Q) | 32.00% | 38.00% | **80.00%** |
+| Erreur Moyenne de Distance (km) | 289.48 | 337.12 | **0.00** |
+| Accuracy Cardinale | 80.00% | 85.00% | **100.00%** |
+| Accuracy Générale (50 Q) | 32.00% | 38.00% | **80.00%** |
 
-### Impact Quantifié du Tool-Use (vs RAG Texte Seul)
+### Impact Quantifié sur la Précision
 
-L'intégration du module spatial a conduit à une amélioration drastique des métriques de précision :
-
-* **Réduction de l'Erreur de Distance :** L'erreur moyenne est réduite de **100%** (passant de 337.12 km à 0.00 km) sur les questions de distance.
-* **Amélioration de l'Accuracy Générale :** Le gain est de **+42.00 points** de pourcentage, soit une amélioration relative de **+110.53%**.
-
-
+| Mesure | Résultat |
+| :--- | :--- |
+| Réduction de l'Erreur de Distance (vs RAG Texte Seul) | **100%** |
+| Amélioration de l'Accuracy Générale (vs RAG Texte Seul) | **+42.00 points de pourcentage** |
+| Amélioration Relative (vs RAG Texte Seul) | **+110.53%** |
 
 ---
 
-##  Conclusion
+##  Conclusion Finale
 
-Pour les tâches nécessitant des calculs précis basés sur des données factuelles, l'approche **RAG Hybride (LLM + Tool-Use)** est la **seule solution** pour garantir une **précision absolue et une vérité numérique irréfutable**. L'LLM doit agir comme un routeur et déléguer le calcul au module spécialisé.
+Cette phase démontre que pour les tâches critiques nécessitant des calculs précis basés sur des données factuelles (comme la géolocalisation) :
 
+* L'approche **RAG Hybride (LLM + Tool-Use)** est non seulement supérieure, mais est l'**unique solution viable** pour atteindre une **précision absolue et une vérité numérique irréfutable**.
+* Le LLM reprend son rôle idéal de **raisonneur et de générateur de texte**, en s'appuyant sur l'outil spécialisé pour l'exactitude des données.
