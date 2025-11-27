@@ -1,0 +1,4 @@
+prompt,score_final,exact_match,numerical,f1,hallucination
+Chain-of-Thought,0.419,0.45,0.0,0.018,0.581
+Constrained,0.55,0.406,0.194,0.116,0.45
+Simple,0.631,0.506,0.188,0.071,0.369
