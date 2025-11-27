@@ -1,7 +1,7 @@
 curation,prompt,score_final,exact_match,numerical,hallucination
-Naive,Chain-of-Thought,0.425,0.438,0.0,0.575
-Naive,Constrained,0.55,0.388,0.2,0.45
-Naive,Simple,0.612,0.488,0.175,0.388
-Reranking,Chain-of-Thought,0.412,0.438,0.0,0.588
-Reranking,Constrained,0.55,0.4,0.188,0.45
-Reranking,Simple,0.65,0.5,0.2,0.35
+Naive,Chain-of-Thought,0.425,0.45,0.0,0.575
+Naive,Constrained,0.55,0.4,0.2,0.45
+Naive,Simple,0.612,0.5,0.175,0.388
+Reranking,Chain-of-Thought,0.412,0.45,0.0,0.588
+Reranking,Constrained,0.55,0.412,0.188,0.45
+Reranking,Simple,0.65,0.512,0.2,0.35
